@@ -1,0 +1,670 @@
+/* =========================================
+   配置常量区（样式变量）
+   说明：优先改这里，不要到处找数值
+========================================= */
+:root {
+  /* 全站统一字体库 */
+  --site-font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* Logo 字标 */
+  --wordmark-min-width: 214px;
+  --wordmark-font-size: var(--footer-logo-size);
+  --wordmark-font-weight: 900;
+  --wordmark-letter-spacing: 0.04em;
+
+  /* 设计方向模块 */
+  --design-module-max-width: 760px;
+  --design-module-min-width: 420px;
+  --design-title-size: 1.48rem;
+  --design-title-gap: 1.3rem;
+  --design-desc-size: 1rem;
+  --design-desc-line-height: 1.72;
+  --design-chip-font-size: 0.8rem;
+  --design-chip-border-color: rgba(0, 0, 0, 0.3);
+
+  /* 精选列表 */
+  --featured-list-top-border: rgba(0, 0, 0, 0.12);
+
+  /* 底部版式 */
+  --footer-grid-left-ratio: 1.2fr;
+  --footer-grid-gap: 3.5rem;
+  --footer-logo-size: 1.45rem;
+  --footer-copy-color: rgba(255, 255, 255, 0.6);
+  --footer-title-color: rgba(255, 255, 255, 0.45);
+  --footer-link-size: 0.95rem;
+}
+
+@font-face {
+  font-family: "SongtiGufengWeb";
+  src:
+    url("../fonts/SourceHanSerifSC-Regular.woff2") format("woff2"),
+    local("Source Han Serif SC"),
+    local("Source Han Serif CN"),
+    local("Noto Serif SC"),
+    local("思源宋体"),
+    local("思源宋体 CN");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SongtiGufengWeb";
+  src:
+    url("../fonts/SourceHanSerifSC-Bold.woff2") format("woff2"),
+    local("Source Han Serif SC Bold"),
+    local("Source Han Serif CN Bold"),
+    local("Noto Serif SC Bold"),
+    local("思源宋体 Bold"),
+    local("思源宋体 CN Bold");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* =========================================
+   全站统一字体（覆盖各区块默认字体）
+========================================= */
+html,
+body {
+  font-family: var(--site-font-family) !important;
+}
+
+body :is(
+  h1, h2, h3, h4, h5, h6,
+  p, a, span, div, li, ul, ol,
+  nav, button, input, textarea, select, label,
+  small, strong, em, b, i
+) {
+  font-family: var(--site-font-family) !important;
+}
+
+/* 首页三段主文案使用思源宋体（古风感）；主标题字号较 display-xl 降一档更易读 */
+.home_hero_grid .u-display-xl,
+.home_hero_grid .u-display-xl :is(a, span, strong, em),
+.duraldar-cta_title,
+.g_heading.w-richtext.u-display-s.u-max-width-20ch.u-column-4 h2 {
+  font-family: "SongtiGufengWeb", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+
+.home_hero_grid .u-display-xl {
+  --_text-style---font-size: var(--_typography---font-size--display-l);
+}
+
+/* =========================================
+   模块 1：导航 LOGO 字标
+========================================= */
+.nav_logo_wordmark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--wordmark-min-width);
+  height: 1.46em;
+  overflow: hidden;
+  font-family: "Arial Black", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: var(--wordmark-font-size);
+  font-weight: var(--wordmark-font-weight);
+  line-height: 1;
+  letter-spacing: var(--wordmark-letter-spacing);
+  color: currentColor;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.nav_logo_wordmark,
+.nav_logo_wordmark_short,
+.nav_logo_wordmark_long {
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 900 !important;
+}
+
+.nav_logo_wordmark_short,
+.nav_logo_wordmark_long {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: block;
+  transform-origin: left center;
+  overflow: hidden;
+  transition:
+    max-width 0.42s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.3s cubic-bezier(0.2, 0.9, 0.25, 1),
+    transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1),
+    letter-spacing 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.nav_logo_wordmark_short {
+  max-width: 0;
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.9);
+  letter-spacing: 0.11em;
+}
+
+.nav_logo_wordmark_long {
+  max-width: 17.5em;
+  opacity: 1;
+  transform: translateY(-50%) scaleX(1);
+  letter-spacing: 0.085em;
+}
+
+.nav_logo_wrap.is-scrolled-wordmark .nav_logo_wordmark_short {
+  max-width: 6.2em;
+  opacity: 1;
+  transform: translateY(-50%) scaleX(1);
+  letter-spacing: 0.06em;
+}
+
+.nav_logo_wrap.is-scrolled-wordmark .nav_logo_wordmark_long {
+  max-width: 0;
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.9);
+  letter-spacing: 0.11em;
+}
+
+/* =========================================
+   模块 2：2026 设计方向
+========================================= */
+.design-direction-module {
+  display: block !important;
+  position: relative;
+  margin: 0.35rem 0 0;
+  max-width: var(--design-module-max-width);
+  width: 100%;
+  min-width: var(--design-module-min-width);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  direction: ltr;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  font-family: "SimHei", "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif;
+  font-weight: 500;
+}
+
+.design-direction-module * {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.design-direction-module__title {
+  margin: 0 0 var(--design-title-gap);
+  font-size: var(--design-title-size);
+  line-height: 1.35;
+  font-weight: 700;
+  color: currentColor;
+  letter-spacing: 0.005em;
+}
+
+.design-direction-module__desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--design-desc-size);
+  line-height: var(--design-desc-line-height);
+  font-weight: 500;
+  color: currentColor;
+  opacity: 1;
+  letter-spacing: 0;
+}
+
+.design-direction-module__chips {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.design-direction-module__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.66rem;
+  border-radius: 999px;
+  border: 1.2px solid var(--design-chip-border-color);
+  background: transparent;
+  color: currentColor;
+  font-size: var(--design-chip-font-size);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-family: "SimHei", "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif;
+}
+
+/* =========================================
+   模块 3：精选列表
+========================================= */
+ul[aria-label="Featured articles and updates"] {
+  border-top: 1px solid var(--featured-list-top-border);
+}
+
+/* =========================================
+   模块 4：自定义底部三列
+========================================= */
+.custom-footer {
+  display: grid;
+  grid-template-columns: var(--footer-grid-left-ratio) 1fr 1fr;
+  gap: var(--footer-grid-gap);
+  align-items: start;
+  padding: 2.4rem 0 1.2rem;
+}
+
+.custom-footer-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+}
+
+.custom-footer-logo {
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--footer-logo-size);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.custom-footer-copy {
+  font-size: 0.8rem;
+  color: var(--footer-copy-color);
+}
+
+.custom-footer-col-title {
+  margin: 0 0 0.9rem;
+  font-size: 0.78rem;
+  color: var(--footer-title-color);
+  font-weight: 500;
+}
+
+.custom-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.custom-footer-list a {
+  color: #fff;
+  text-decoration: none;
+  font-size: var(--footer-link-size);
+  font-weight: 600;
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.custom-footer-list a:hover {
+  opacity: 0.78;
+}
+
+/* 头部导航字体与底部导航一致（仅颜色不同） */
+.nav_wrap .nav_links_link,
+.nav_wrap .nav_dropdown_link {
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: var(--footer-link-size) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+}
+
+.nav_wrap .nav_links_text,
+.nav_wrap .nav_dropdown_text {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.u-display-xl .hero-inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.07em;
+  text-decoration-skip-ink: none;
+  transition:
+    text-decoration-thickness 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-underline-offset 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.u-display-xl .hero-inline-link:hover,
+.u-display-xl .hero-inline-link:focus-visible {
+  text-decoration-thickness: 0.19em;
+  text-underline-offset: 0.14em;
+  transform: translateY(-0.08em);
+  color: #5e5d59;
+}
+
+/* Featured Works 区块：整体间距微拉开，按钮距文案约 2 倍 */
+.duraldar-cta_title_wrap {
+  margin-bottom: 1.3rem !important;
+}
+
+.duraldar-cta_subtitle {
+  margin-bottom: 0 !important;
+}
+
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar {
+  margin-top: 3rem !important;
+}
+
+/* =========================================
+   模块 5：新闻编辑部（设计风向页正文）
+========================================= */
+.newsroom-page {
+  padding: clamp(2.5rem, 1.6rem + 2vw, 4.25rem) 0 clamp(3rem, 2rem + 2.5vw, 5rem);
+}
+
+.newsroom-anchor-set {
+  position: relative;
+  height: 0;
+}
+
+.newsroom-anchor-set > span {
+  display: block;
+  position: relative;
+  top: calc(var(--nav--height-total) * -1);
+}
+
+.newsroom-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 460px);
+  gap: 2.5rem;
+  align-items: start;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.13);
+}
+
+.newsroom-title {
+  margin: 0;
+  font-size: clamp(2rem, 1.3rem + 2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.newsroom-contacts {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsroom-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.62rem 0;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.newsroom-contact:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.newsroom-contact-label {
+  font-size: 0.94rem;
+  color: rgba(0, 0, 0, 0.78);
+}
+
+.newsroom-contact-value {
+  font-size: 0.94rem;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.newsroom-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 2.5rem;
+  padding-top: 2.1rem;
+}
+
+.newsroom-feature {
+  margin: 0;
+}
+
+a.newsroom-feature-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.newsroom-feature-link:hover .newsroom-feature-title,
+a.newsroom-feature-link:focus-visible .newsroom-feature-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.newsroom-feature-art {
+  width: 100%;
+  aspect-ratio: 1.62 / 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.newsroom-art-left,
+.newsroom-art-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.newsroom-art-left {
+  background: #d67b58;
+}
+
+.newsroom-art-right {
+  background: #b5c8c5;
+}
+
+.newsroom-art-node {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 10px solid #fff;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 -80px 0 -38px #fff,
+    69px -40px 0 -38px #fff,
+    69px 40px 0 -38px #fff,
+    -69px 40px 0 -38px #fff,
+    -69px -40px 0 -38px #fff;
+}
+
+.newsroom-art-ring {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 7px solid #111;
+  border-radius: 50%;
+  left: 28%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+}
+
+.newsroom-art-grid {
+  position: absolute;
+  width: 58%;
+  height: 58%;
+  left: 20%;
+  top: 22%;
+  border-radius: 2px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+.newsroom-art-line {
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  left: 3%;
+  top: 3%;
+  background:
+    radial-gradient(circle, #111 3px, transparent 4px) 58% 32% / 120px 120px no-repeat,
+    radial-gradient(circle, #111 3px, transparent 4px) 78% 52% / 120px 120px no-repeat,
+    radial-gradient(circle, #111 3px, transparent 4px) 38% 72% / 120px 120px no-repeat;
+}
+
+.newsroom-feature-content {
+  margin-top: 1rem;
+}
+
+.newsroom-feature-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem);
+  font-weight: 700;
+}
+
+.newsroom-feature-meta {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.newsroom-feature-desc {
+  margin: 0.55rem 0 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(0, 0, 0, 0.8);
+  max-width: 62ch;
+}
+
+.newsroom-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsroom-feed-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.13);
+  text-decoration: none;
+  color: inherit;
+}
+
+.newsroom-feed-item:first-child {
+  padding-top: 0;
+}
+
+.newsroom-feed-meta {
+  font-size: 0.84rem;
+  color: rgba(0, 0, 0, 0.67);
+}
+
+.newsroom-feed-title {
+  margin: 0.45rem 0 0;
+  font-size: 1.92rem;
+  line-height: 1.16;
+  font-weight: 650;
+}
+
+.newsroom-feed-desc {
+  margin: 0.42rem 0 0;
+  font-size: 1rem;
+  line-height: 1.53;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================
+   响应式：移动端
+========================================= */
+@media (max-width: 991px) {
+  .nav_wrap.is-mobile .nav_actions_wrap,
+  .nav_wrap.is-mobile .btn_main_wrap.is-nav {
+    display: none !important;
+  }
+
+  .nav_wrap.is-mobile [data-mobile-logo-replaced="true"] svg,
+  .nav_wrap.is-mobile [data-mobile-logo-replaced="true"] img {
+    display: none !important;
+  }
+
+  .nav_wrap.is-mobile .mobile-dport-logo {
+    display: inline-flex;
+    align-items: center;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: currentColor;
+    text-transform: uppercase;
+  }
+
+  .design-direction-module {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .design-direction-module__title {
+    font-size: 1.18rem;
+    line-height: 1.34;
+    margin-bottom: 1.3rem;
+  }
+
+  .design-direction-module__desc {
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .design-direction-module__chips {
+    margin-top: 0.84rem;
+    gap: 0.38rem;
+  }
+
+  .design-direction-module__chip {
+    padding: 0.2rem 0.56rem;
+    font-size: 0.74rem;
+    font-weight: 400;
+  }
+
+  .newsroom-header {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .newsroom-main {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+    padding-top: 1.35rem;
+  }
+
+  .newsroom-feature-art {
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .newsroom-feed-title {
+    font-size: 1.35rem;
+  }
+
+  .newsroom-feature-title {
+    font-size: 1.6rem;
+  }
+
+  .custom-footer {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 1.8rem 0 1rem;
+  }
+
+  .custom-footer-left {
+    min-height: auto;
+    gap: 1rem;
+  }
+}
