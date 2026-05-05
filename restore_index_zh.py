@@ -90,7 +90,7 @@ rep(
     '            href="index.html"\n            aria-label="返回首页"\n          >\n            <div\n              class="nav_logo_wordmark"\n              aria-label="D.PORT"',
 )
 
-rep('<div class="nav_links_text is-desktop">Skill ??</div>', '<div class="nav_links_text is-desktop">Skill 相关</div>')
+rep('<div class="nav_links_text is-desktop">Skill ??</div>', '<div class="nav_links_text is-desktop">Skill 技能</div>')
 rep(
     'href="index.html#motion-design">\n                    <div class="nav_links_text is-desktop">????</div>',
     'href="index.html#motion-design">\n                    <div class="nav_links_text is-desktop">动效设计</div>',
@@ -108,7 +108,7 @@ rep(
     'href="design-direction.html">\n                    <div class="nav_links_text is-desktop">设计方向</div>',
 )
 
-rep('<div class="nav_links_text is-mobile">Skill ??</div>', '<div class="nav_links_text is-mobile">Skill 相关</div>')
+rep('<div class="nav_links_text is-mobile">Skill ??</div>', '<div class="nav_links_text is-mobile">Skill 技能</div>')
 rep(
     'href="index.html#motion-design">\n                        <div class="nav_links_text is-mobile">????</div>',
     'href="index.html#motion-design">\n                        <div class="nav_links_text is-mobile">动效设计</div>',
@@ -154,7 +154,7 @@ rep(
                 </div>""",
     """                <h3 class="design-direction-module__title">2026 设计方向</h3>
                 <p class="design-direction-module__desc">
-                  聚焦可落地的设计系统、品牌视觉与动效语法，让策略、交付与复盘同样清晰。
+                  聚焦可落地、可协作交付的设计系统、品牌视觉与动效语法，串联策略、交付与复盘，让口径统一、理解同样清晰。
                 </p>
                 <div class="design-direction-module__chips">
                   <span class="design-direction-module__chip">设计系统</span>
@@ -180,11 +180,11 @@ rep(
 rep(
     """                ? Design System ????????????? Motion Grammar ?? ?????????????
               </p>""",
-    """                从 Design System 到产品界面，从品牌视觉到 Motion Grammar —— 每个像素都为业务目标服务。
+    """                从 Design System 到产品界面，从品牌视觉到 Motion Grammar —— 每个像素都为业务目标服务，辅以组件复用与统一的视觉语言，让跨团队协同更可交付，并可随迭代持续验证与优化。
               </p>""",
 )
 
-browse = "浏览作品案例"
+browse = "查看作品案例"
 rep("                  ??????\n                </div>\n                <div class=\"u-hide-if-empty u-icon-16\">\n                </div>\n              </div>\n            </div>\n          </div>\n          <div class=\"duraldar-cta-asset_wrap\">", f"                  {browse}\n                </div>\n                <div class=\"u-hide-if-empty u-icon-16\">\n                </div>\n              </div>\n            </div>\n          </div>\n          <div class=\"duraldar-cta-asset_wrap\">")
 rep('            data-cta-copy="??????"', f'            data-cta-copy="{browse}"', 1)
 rep(f'            <span class="g_clickable_text u-sr-only">\n              ??????\n            </span>', f'            <span class="g_clickable_text u-sr-only">\n              {browse}\n            </span>', 1)
@@ -428,17 +428,17 @@ rep(
               <li><a href="#" target="_blank" rel="noreferrer">???</a></li>
             </ul>
           </div>""",
-    """          <div>
+    """          <div class="custom-footer-col custom-footer-col--nav">
             <div class="custom-footer-col-title">作品导航</div>
             <ul class="custom-footer-list">
-              <li><a href="skills.html">Skill 相关</a></li>
+              <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="index.html#motion-design">动效设计</a></li>
               <li><a href="ui-design.html">UI 设计</a></li>
               <li><a href="graphic-design.html">平面设计</a></li>
               <li><a href="design-direction.html">设计方向</a></li>
             </ul>
           </div>
-          <div>
+          <div class="custom-footer-col custom-footer-col--social">
             <div class="custom-footer-col-title">联系方式</div>
             <ul class="custom-footer-list">
               <li><a href="#" target="_blank" rel="noreferrer">邮箱</a></li>

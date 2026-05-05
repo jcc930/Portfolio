@@ -129,15 +129,15 @@ replace_once(
 )
 replace_once(
     r'(<div\s+class="btn_main_text"\s+aria-hidden="true"\s*>\s*).+?(\s*</div>)',
-    r"\1浏览作品案例\2",
+    r"\1查看作品案例\2",
     flags=re.S,
 )
-replace_once(r'data-cta-copy="[^"]*"', 'data-cta-copy="浏览作品案例"')
+replace_once(r'data-cta-copy="[^"]*"', 'data-cta-copy="查看作品案例"')
 replace_sequential(
     r'<span class="g_clickable_text u-sr-only">\s*.*?\s*</span>',
     [
-        '<span class="g_clickable_text u-sr-only">\n              浏览作品案例\n            </span>',
-        '<span class="g_clickable_text u-sr-only">\n              浏览作品案例\n            </span>',
+        '<span class="g_clickable_text u-sr-only">\n              查看作品案例\n            </span>',
+        '<span class="g_clickable_text u-sr-only">\n              查看作品案例\n            </span>',
     ],
     flags=re.S,
 )

@@ -29,7 +29,7 @@ replacements = [
     ("?????", "跳转到页脚"),
     ('aria-label="??"', 'aria-label="返回首页"'),
     ('data-cta-copy="??"', 'data-cta-copy="首页"'),
-    ("Skill ??", "Skill 相关"),
+    ("Skill ??", "Skill 技能"),
     (">????</div>", ">动效设计</div>"),
     (">UI ??</div>", ">UI 设计</div>"),
     (">????</div>", ">平面设计</div>"),
@@ -72,7 +72,7 @@ new_chips = """                  <span class="design-direction-module__chip">设
 blocks = [
     (
         "                <h3 class=\"design-direction-module__title\">2026 ????</h3>\n                <p class=\"design-direction-module__desc\">\n                  ???????????????????????????????????????????\n                </p>",
-        "                <h3 class=\"design-direction-module__title\">2026 设计方向</h3>\n                <p class=\"design-direction-module__desc\">\n                  聚焦可落地的设计系统、品牌视觉与动效语法，让策略、交付与复盘同样清晰。\n                </p>",
+        "                <h3 class=\"design-direction-module__title\">2026 设计方向</h3>\n                <p class=\"design-direction-module__desc\">\n                  聚焦可落地、可协作交付的设计系统、品牌视觉与动效语法，串联策略、交付与复盘，让口径统一、理解同样清晰。\n                </p>",
     ),
     (old_hero, new_hero),
     (old_chips, new_chips),
@@ -84,10 +84,10 @@ blocks = [
     ("????????", "增长驱动的设计实践"),
     (
         "? Design System ???????????? Motion Grammar ?? ????????????",
-        "从 Design System 到产品界面，从品牌视觉到 Motion Grammar —— 每个像素都为业务目标服务",
+        "从 Design System 到产品界面，从品牌视觉到 Motion Grammar —— 每个像素都为业务目标服务，辅以组件复用与统一的视觉语言，让跨团队协同更可交付，并可随迭代持续验证与优化",
     ),
-    ("??????", "浏览作品案例"),
-    ('data-cta-copy="??????"', 'data-cta-copy="浏览作品案例"'),
+    ("??????", "查看作品案例"),
+    ('data-cta-copy="??????"', 'data-cta-copy="查看作品案例"'),
     ("<h2>??????</h2>", "<h2>精选项目</h2>"),
     ("UI ?????", "UI 设计系统升级"),
     (
@@ -293,7 +293,7 @@ s = s.replace(
 
 # Footer links second column - replace 邮箱微信简历 if still wrong
 # Ensure footer nav links text
-s = s.replace('<li><a href="skills.html">Skill ??</a></li>', '<li><a href="skills.html">Skill 相关</a></li>')
+s = s.replace('<li><a href="skills.html">Skill ??</a></li>', '<li><a href="skills.html">Skill 技能</a></li>')
 s = s.replace(
     '<li><a href="index.html#motion-design">????</a></li>',
     '<li><a href="index.html#motion-design">动效设计</a></li>',

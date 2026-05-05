@@ -16,7 +16,7 @@
   --design-module-min-width: 420px;
   --design-title-size: 1.48rem;
   --design-title-gap: 1.3rem;
-  --design-desc-size: 1rem;
+  --design-desc-size: 14px;
   --design-desc-line-height: 1.72;
   --design-chip-font-size: 0.8rem;
   --design-chip-border-color: rgba(0, 0, 0, 0.3);
@@ -90,6 +90,47 @@ body :is(
 
 .home_hero_grid .u-display-xl {
   --_text-style---font-size: var(--_typography---font-size--display-l);
+}
+
+/* 首页主标题：24px，固定三行排版 */
+.home_hero_grid .u-display-xl.home-hero-title--3lines,
+.home_hero_grid .u-display-xl.home-hero-title--3lines :is(a, span, strong, em) {
+  font-size: 24px !important;
+  --_text-style---font-size: 24px;
+}
+
+.home_hero_grid .u-display-xl.home-hero-title--3lines {
+  line-height: 1.45;
+}
+
+.home-hero-title--3lines .home-hero-title__row {
+  display: block;
+}
+
+/* 首页 Hero：左栏主标题与右栏「设计方向」顶沿对齐 */
+.hero_wrap .home_hero_grid.u-grid-tablet {
+  align-items: start !important;
+}
+
+.hero_wrap .home_hero_grid.u-grid-tablet > .u-column-7,
+.hero_wrap .home_hero_grid.u-grid-tablet > .u-column-5 {
+  align-self: start;
+}
+
+.hero_wrap .home_hero_grid .u-column-7 > .u-display-xl {
+  margin-top: 0;
+}
+
+.hero_wrap .home_hero_bump .design-direction-module {
+  margin-top: 0;
+}
+
+/* 动效页主标题与首页同款「思源宋体（古风）」Web 字：SongtiGufengWeb */
+.motion-hero__title,
+.motion-hero__title :is(span, strong, em) {
+  font-family: "SongtiGufengWeb", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
 }
 
 /* =========================================
@@ -188,6 +229,35 @@ body :is(
   white-space: normal;
   word-break: normal;
   overflow-wrap: anywhere;
+}
+
+/* 标题 + 右侧黑色装饰线（首页区块标题） */
+.home-heading-with-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-heading-with-rule__line {
+  flex: 1 1 auto;
+  align-self: center;
+  height: 2px;
+  min-width: 1.5rem;
+  background: #000;
+}
+
+.design-direction-module .home-heading-with-rule {
+  margin: 0 0 var(--design-title-gap);
+}
+
+.design-direction-module .home-heading-with-rule .design-direction-module__title {
+  margin: 0;
+}
+
+.home-heading-with-rule h2 {
+  margin: 0;
 }
 
 .design-direction-module__title {
@@ -301,6 +371,10 @@ ul[aria-label="Featured articles and updates"] {
   opacity: 0.78;
 }
 
+.custom-footer-col {
+  min-width: 0;
+}
+
 /* 头部导航字体与底部导航一致（仅颜色不同） */
 .nav_wrap .nav_links_link,
 .nav_wrap .nav_dropdown_link {
@@ -343,17 +417,149 @@ ul[aria-label="Featured articles and updates"] {
   color: #5e5d59;
 }
 
+/* Featured Works 区块：眉题不用粗体（覆盖 Webflow 导出） */
+.duraldar-cta_eyebrow {
+  font-weight: 400;
+}
+
 /* Featured Works 区块：整体间距微拉开，按钮距文案约 2 倍 */
+.duraldar-cta_title {
+  font-size: 24px !important;
+  --_text-style---font-size: 24px;
+  line-height: 1.35;
+}
+
 .duraldar-cta_title_wrap {
   margin-bottom: 1.3rem !important;
 }
 
 .duraldar-cta_subtitle {
   margin-bottom: 0 !important;
+  font-size: 14px !important;
+  --_text-style---font-size: 14px;
+  line-height: 1.62;
 }
 
 .duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar {
   margin-top: 3rem !important;
+}
+
+/* Featured / 三大能力：主按钮同形（圆角胶囊、内边距、字重），仅 Featured 浅色、三卡深色 */
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar,
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem 0.55rem 1.2rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar {
+  background-color: #f4f1ea !important;
+  color: #141414 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+/* 透明链叠在按钮上，用 :has 在链悬停/聚焦时同步按钮态（与三卡结构一致） */
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:hover),
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:focus-visible),
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_btn:focus-visible) {
+  background-color: #ddd8cc !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar .btn_main_text,
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar .g_svg {
+  color: inherit !important;
+}
+
+/* 浅色主按钮：箭头默认原位，悬停/聚焦时向右滑出，移开恢复 */
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar .u-icon-16:last-child .g_svg {
+  display: block;
+  animation: none;
+  transform: translateX(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:hover) .u-icon-16:last-child .g_svg,
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:focus-visible) .u-icon-16:last-child .g_svg,
+.duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_btn:focus-visible) .u-icon-16:last-child .g_svg {
+  transform: translateX(9px);
+}
+
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"] {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 深色三卡主按钮：箭头与浅色 Featured 一致——默认静止，悬停/聚焦时平滑右移 */
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"] .u-icon-16:last-child .g_svg {
+  display: block;
+  animation: none;
+  transform: translateX(0);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_link:hover) .u-icon-16:last-child .g_svg,
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_link:focus-visible) .u-icon-16:last-child .g_svg,
+#works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_btn:focus-visible) .u-icon-16:last-child .g_svg {
+  transform: translateX(9px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar .u-icon-16:last-child .g_svg,
+  #works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"] .u-icon-16:last-child .g_svg {
+    transition: none;
+  }
+
+  .duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:hover) .u-icon-16:last-child .g_svg,
+  .duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_link:focus-visible) .u-icon-16:last-child .g_svg,
+  .duraldar-cta_subtitle-wrap .btn_main_wrap.cc-duraldar:has(.g_clickable_btn:focus-visible) .u-icon-16:last-child .g_svg,
+  #works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_link:hover) .u-icon-16:last-child .g_svg,
+  #works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_link:focus-visible) .u-icon-16:last-child .g_svg,
+  #works .package_banner .btn_main_wrap[data-wf--button-main--style="primary"]:has(.g_clickable_btn:focus-visible) .u-icon-16:last-child .g_svg {
+    transform: none;
+  }
+}
+
+/* 首页「三大能力板块」三卡：标题与说明段落间距略加大 */
+#works .package_banner .package_banner_left h3.u-display-s {
+  margin-bottom: 1.5rem !important;
+}
+
+/* 首页「三大能力板块」三卡：图示区说明正文 + 阶段/范围等元数据 14px（不含卡片标题与按钮） */
+#works .package_banner .package_banner_left .u-paragraph-s {
+  font-size: 14px !important;
+  --_text-style---font-size: 14px;
+  line-height: 1.62;
+}
+
+#works .package_banner .package_banner_list_item,
+#works .package_banner .package_banner_list_item > div {
+  font-size: 14px !important;
+  --_text-style---font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400 !important;
+}
+
+/* 首页「设计与 AI 协同」精选列表：右侧标签 14px、常规字重 */
+#cross-platform .article-list-tag-right,
+#cross-platform .article-list-tag-right .u-color-faded {
+  font-size: 14px !important;
+  --_text-style---font-size: 14px;
+  line-height: 1.35;
+  font-weight: 400 !important;
 }
 
 /* =========================================
@@ -618,7 +824,7 @@ a.newsroom-feature-link:focus-visible .newsroom-feature-title {
   }
 
   .design-direction-module__desc {
-    font-size: 0.94rem;
+    font-size: 14px;
     line-height: 1.62;
   }
 
@@ -657,14 +863,59 @@ a.newsroom-feature-link:focus-visible .newsroom-feature-title {
     font-size: 1.6rem;
   }
 
+  /* 页脚：顶栏 D.PORT → 双列「作品导航 | 社交媒体」→ 底栏 ©（左对齐，参考 Lovart 移动端） */
   .custom-footer {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
-    padding: 1.8rem 0 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "brand brand"
+      "nav social"
+      "copy copy";
+    column-gap: 1.25rem;
+    row-gap: 2.35rem;
+    padding: 1.8rem 0 1.25rem;
+    align-items: start;
   }
 
   .custom-footer-left {
-    min-height: auto;
-    gap: 1rem;
+    display: contents;
+  }
+
+  .custom-footer-logo {
+    grid-area: brand;
+    font-size: 1.22rem;
+    text-align: left;
+    justify-self: start;
+  }
+
+  .custom-footer-col--nav {
+    grid-area: nav;
+  }
+
+  .custom-footer-col--social {
+    grid-area: social;
+  }
+
+  .custom-footer-copy {
+    grid-area: copy;
+    font-size: 0.78rem;
+    text-align: left;
+    justify-self: stretch;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .custom-footer-col--nav,
+  .custom-footer-col--social {
+    text-align: left;
+  }
+
+  .custom-footer-col-title {
+    margin-bottom: 0.62rem;
+    font-size: 0.72rem;
+  }
+
+  .custom-footer-list {
+    gap: 0.45rem;
   }
 }

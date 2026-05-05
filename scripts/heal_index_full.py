@@ -61,20 +61,43 @@ GOOD_HEAD = """<head>
 </head>"""
 
 DURALDAR_FIX = """            <div class="duraldar-cta_subtitle-wrap">
-              <p class="duraldar-cta_subtitle">
-                以 Design System 与 Motion Grammar 串联界面与动效，沉淀一致、可落地的体验语言。
+              <p class="duraldar-cta_subtitle"
+                data-scroll="subtitle">
+                从 Design System 到产品界面，从品牌视觉到 Motion Grammar —— 每个像素都为业务目标服务，辅以组件复用与统一的视觉语言，让跨团队协同更可交付，并可随迭代持续验证与优化。
               </p>
               <div
                 class="btn_main_wrap cc-duraldar"
                 data-scroll="button"
               >
-                <div
-                  class="btn_main_text"
-                  aria-hidden="true"
-                >
-                  查看精选作品
+                <div class="g_clickable_wrap">
+                  <a
+                    class="g_clickable_link w-inline-block"
+                    href="#works"
+                    data-cta="Home page"
+                    data-cta-copy="查看作品案例"
+                    data-cta-position="Featured Works CTA"
+                    data-wf-ao-click-engagement-tracking="true"
+                    data-wf-component-context="%5B%7B%22componentId%22%3A%220254e612-9509-0757-3332-f6be61ca6889%22%2C%22instanceId%22%3A%22e2c3034a-2e97-e93c-cd05-f1763b36f349%22%7D%5D"
+                    data-wf-element-id="0254e612-9509-0757-3332-f6be61ca688a"
+                    data-wf-event-ids="157045761-157045764"
+                    data-wf-native-id-path="e2c3034a-2e97-e93c-cd05-f1763b36f349:0254e612-9509-0757-3332-f6be61ca688a"
+                    target=""
+                  >
+                    <span class="g_clickable_text u-sr-only">查看作品案例</span>
+                  </a>
+                  <button class="g_clickable_btn" type="button">
+                    <span class="g_clickable_text u-sr-only">查看作品案例</span>
+                  </button>
                 </div>
+                <div class="u-hide-if-empty u-icon-16"></div>
+                <div class="btn_main_text" aria-hidden="true">查看作品案例</div>
                 <div class="u-hide-if-empty u-icon-16">
+                  <svg class="g_svg" fill="none" viewBox="0 0 30 30" width="30" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M25.9758 15.6633L17.5383 24.1008C17.3624 24.2767 17.1238 24.3755 16.875 24.3755C16.6262 24.3755 16.3876 24.2767 16.2117 24.1008C16.0358 23.9248 15.937 23.6863 15.937 23.4375C15.937 23.1887 16.0358 22.9501 16.2117 22.7742L23.0496 15.9375H4.6875C4.43886 15.9375 4.2004 15.8387 4.02459 15.6629C3.84877 15.4871 3.75 15.2486 3.75 15C3.75 14.7513 3.84877 14.5129 4.02459 14.3371C4.2004 14.1612 4.43886 14.0625 4.6875 14.0625H23.0496L16.2117 7.22575C16.0358 7.04984 15.937 6.81125 15.937 6.56247C15.937 6.31369 16.0358 6.0751 16.2117 5.89919C16.3876 5.72328 16.6262 5.62445 16.875 5.62445C17.1238 5.62445 17.3624 5.72328 17.5383 5.89919L25.9758 14.3367C26.0629 14.4238 26.1321 14.5272 26.1793 14.641C26.2265 14.7548 26.2507 14.8768 26.2507 15C26.2507 15.1232 26.2265 15.2452 26.1793 15.359C26.1321 15.4728 26.0629 15.5762 25.9758 15.6633Z"
+                      fill="currentColor"
+                    ></path>
+                  </svg>
                 </div>
               </div>
             </div>

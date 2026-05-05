@@ -58,10 +58,8 @@
       --motion-muted: #5c5c5c;
       font-family: "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    .motion-hero {
+    .motion-band {
       background: var(--motion-bg);
-      min-height: min(78vh, 880px);
-      padding: 28px 0 72px;
     }
     .motion-hero__grid {
       max-width: 1200px;
@@ -77,7 +75,6 @@
       font-size: clamp(40px, 5.2vw, 64px);
       font-weight: 700;
       line-height: 1.08;
-      letter-spacing: -0.03em;
       color: var(--motion-ink);
     }
     .motion-hero__title span {
@@ -140,6 +137,154 @@
         min-height: 220px;
       }
     }
+
+    /* —— Jitter 模板画廊（6 卡）· 缩略均为 Lottie（末卡 6-Promo-16-9-Lowercase） —— */
+    @keyframes motion-jt-body-reveal {
+      0%,
+      10% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.98);
+      }
+      22%,
+      68% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      82%,
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) scale(0.99);
+      }
+    }
+    .motion-jt__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px clamp(64px, 8vw, 96px);
+      color: var(--motion-ink);
+    }
+    .motion-jt__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 22px);
+    }
+    .motion-jt-item {
+      min-width: 0;
+    }
+    .motion-jt-link {
+      display: block;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 14px;
+      overflow: hidden;
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: none;
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+    .motion-jt-link:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+    }
+    .motion-jt-link:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 3px;
+    }
+    .motion-jt-player {
+      aspect-ratio: 410 / 273;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .motion-jt-meta {
+      padding: 14px 16px 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .motion-jt-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #1a1a1a;
+    }
+    .motion-jt-anim {
+      animation: motion-jt-body-reveal 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+    .motion-jt-scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* 1 主题：移动应用展示 — Lottie assets/4-5.json */
+    .motion-jt-player--lottie {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+    }
+    .motion-jt-lottie--thumb {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .motion-jt-lottie--thumb svg {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 100%;
+    }
+    /* 2 品牌宣传：Lottie assets/Scene.json */
+    .motion-jt-player--scene-brand {
+      background: #fff;
+    }
+    /* 3 轨道卡牌：Lottie assets/ORBIT-5-01-LITE.json */
+    .motion-jt-player--scene-orbit {
+      background: #f2f0ec;
+    }
+    /* 4 YouTube 订阅：Lottie assets/Button.json */
+    .motion-jt-player--scene-yt {
+      background: #dcdad6;
+    }
+    /* 5 幻灯片社交：Lottie assets/Scene-5.json */
+    .motion-jt-player--scene-slides {
+      background: #1a1a1a;
+    }
+    /* 6 路线城市：Lottie assets/6-Promo-16-9-Lowercase.json */
+    .motion-jt-player--scene-route {
+      background: #0a0a0a;
+    }
+    @media screen and (max-width: 900px) {
+      .motion-jt__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media screen and (max-width: 520px) {
+      .motion-jt__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-jt-anim {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .motion-jt-link {
+        transition: none;
+      }
+      .motion-jt-link:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -182,7 +327,7 @@
                   <a
                     class="nav_links_link w-inline-block is-desktop"
                     href="skills.html"
-                    ><div class="nav_links_text is-desktop">Skill 相关</div></a
+                    ><div class="nav_links_text is-desktop">Skill 技能</div></a
                   >
                 </li>
                 <li class="nav_links_item is-desktop">
@@ -250,7 +395,7 @@
                       <a
                         class="nav_links_link w-inline-block is-mobile"
                         href="skills.html"
-                        ><div class="nav_links_text is-mobile">Skill 相关</div></a
+                        ><div class="nav_links_text is-mobile">Skill 技能</div></a
                       >
                     </li>
                     <li class="nav_links_item is-mobile">
@@ -298,40 +443,184 @@
       </div>
     </div>
 
-    <section id="main" class="motion-page motion-hero" aria-labelledby="motion-hero-title">
-      <div class="motion-hero__grid">
-        <div class="motion-hero__copy">
-          <h1 id="motion-hero-title" class="motion-hero__title">
-            <span>遇见你的</span>
-            <span>动效叙事</span>
-          </h1>
-          <p class="motion-hero__lead">
-            用节奏、转场与微交互，把复杂流程讲清楚，让产品在每一次滑动与点击里都保持品牌气质与可用性。
-          </p>
+    <div class="motion-page motion-band">
+      <section id="main" class="motion-hero" aria-labelledby="motion-hero-title">
+        <div class="motion-hero__grid">
+          <div class="motion-hero__copy">
+            <h1 id="motion-hero-title" class="motion-hero__title">
+              <span>遇见你的</span>
+              <span>动效叙事</span>
+            </h1>
+            <p class="motion-hero__lead">
+              用节奏、转场与微交互，把复杂流程讲清楚，让产品在每一次滑动与点击里都保持品牌气质与可用性。
+            </p>
+          </div>
+          <div class="motion-hero__art motion-hero__art--stacked" aria-hidden="true">
+            <!-- 从你粘贴的 Lottie 渲染 DOM 提取的静态 blob 组合（同 Overview 一帧）；整段原始 SVG 体积过大，请放 assets 后按需替换 -->
+            <img
+              class="motion-hero__poster"
+              src="./assets/motion-hero-claude-blobs.svg"
+              width="520"
+              height="520"
+              alt=""
+              decoding="async"
+              loading="eager"
+            />
+            <!-- 与 claude.com/product/overview 英雄区相同的 Lottie 分段策略 -->
+            <div
+              class="motion-hero__lottie motion-hero__lottie--player"
+              data-lottie=""
+              data-lottie-src="assets/overview.json"
+              data-frames-in="0,200"
+              data-frames-loop="181,240"
+              data-lottie-speed="1"
+            ></div>
+          </div>
         </div>
-        <div class="motion-hero__art motion-hero__art--stacked" aria-hidden="true">
-          <!-- 从你粘贴的 Lottie 渲染 DOM 提取的静态 blob 组合（同 Overview 一帧）；整段原始 SVG 体积过大，请放 assets 后按需替换 -->
-          <img
-            class="motion-hero__poster"
-            src="./assets/motion-hero-claude-blobs.svg"
-            width="520"
-            height="520"
-            alt=""
-            decoding="async"
-            loading="eager"
-          />
-          <!-- 与 claude.com/product/overview 英雄区相同的 Lottie 分段策略 -->
-          <div
-            class="motion-hero__lottie motion-hero__lottie--player"
-            data-lottie=""
-            data-lottie-src="assets/overview.json"
-            data-frames-in="0,200"
-            data-frames-loop="181,240"
-            data-lottie-speed="1"
-          ></div>
+      </section>
+
+      <div
+        class="motion-jt__inner"
+        role="region"
+        aria-labelledby="motion-jt-heading"
+      >
+        <h2 id="motion-jt-heading" class="u-sr-only">动效模板卡片</h2>
+        <div class="motion-jt__grid">
+          <div class="motion-jt-item" data-index="21">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=gjxHzKFyQEW3jH-oZC8xx"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/4-5.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">主题：移动应用展示</div>
+              </div>
+            </a>
+          </div>
+          <div class="motion-jt-item" data-index="1">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=R-7AzIHy5Vpy2aqayNLUU"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie motion-jt-player--scene-brand">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/Scene.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">编辑：品牌宣传</div>
+              </div>
+            </a>
+          </div>
+          <div class="motion-jt-item" data-index="2">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=vwnGG7_Iy8W1GpNMCxr8t"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie motion-jt-player--scene-orbit">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/ORBIT-5-01-LITE.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">轨道：卡牌</div>
+              </div>
+            </a>
+          </div>
+          <div class="motion-jt-item" data-index="3">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=CiZAtymca2VwlSwl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie motion-jt-player--scene-yt">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/Button.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">YouTube 订阅按钮</div>
+              </div>
+            </a>
+          </div>
+          <div class="motion-jt-item" data-index="4">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=T%5FA1yfhFe6cuQVGU2os%5FN"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie motion-jt-player--scene-slides">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/Scene-5.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">幻灯片：社交媒体展示</div>
+              </div>
+            </a>
+          </div>
+          <div class="motion-jt-item" data-index="5">
+            <a
+              class="motion-jt-link"
+              href="https://jitter.video/file/?id=Hp82LO0BATdgVf_Bl3JX0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="motion-jt-player motion-jt-player--lottie motion-jt-player--scene-route">
+                <div
+                  class="motion-jt-lottie motion-jt-lottie--thumb"
+                  data-lottie=""
+                  data-lottie-src="assets/6-Promo-16-9-Lowercase.json"
+                  data-lottie-mode="full"
+                  data-lottie-speed="1"
+                  aria-hidden="true"
+                ></div>
+              </div>
+              <div class="motion-jt-meta">
+                <div class="motion-jt-title">路线：城市</div>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <footer id="footer" class="footer_wrap u-theme-dark">
       <h2 class="footer_title u-sr-only">页脚</h2>
@@ -341,8 +630,8 @@
             <div class="custom-footer-logo">D.PORT</div>
             <div class="custom-footer-copy">© 2026 版权所有 · 灵点</div>
           </div>
-          <div>
-            <div class="custom-footer-col-title">个人站导航</div>
+          <div class="custom-footer-col custom-footer-col--nav">
+            <div class="custom-footer-col-title">作品导航</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="motion-design.html">动效设计</a></li>
@@ -351,7 +640,7 @@
               <li><a href="design-direction.html">设计风向</a></li>
             </ul>
           </div>
-          <div>
+          <div class="custom-footer-col custom-footer-col--social">
             <div class="custom-footer-col-title">社交媒体</div>
             <ul class="custom-footer-list">
               <li><a href="#" target="_blank" rel="noreferrer">小红书</a></li>

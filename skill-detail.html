@@ -25,139 +25,437 @@
       align-items: center;
       gap: 0.38rem;
       margin-bottom: 1rem;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: rgba(31, 31, 28, 0.72);
       text-decoration: none;
     }
     .skill-detail-back:hover {
       color: #d97757;
     }
-    .skill-detail-card {
+    .hero__inner--detail {
       display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
-      gap: clamp(1rem, 1.5vw, 2rem);
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+      gap: clamp(1.5rem, 2vw, 2.75rem);
       align-items: start;
-      border: 1px solid rgba(20, 20, 20, 0.12);
-      border-radius: 20px;
-      background: rgba(255, 253, 247, 0.9);
-      padding: clamp(1rem, 0.85rem + 0.9vw, 1.85rem);
+      padding: clamp(0.25rem, 0.5vw, 0.75rem) 0;
     }
-    .skill-detail-head {
+    .hero__inner--detail > aside.detail-panel {
+      min-width: 0;
+    }
+    .hero-copy--detail {
+      min-width: 0;
+    }
+    .detail-hero__title-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin-bottom: 0.82rem;
+      margin-bottom: clamp(1.1rem, 0.85rem + 1vw, 1.65rem);
     }
-    .skill-detail-title {
+    .detail-hero__title {
       margin: 0;
-      font-size: clamp(1.85rem, 1.3rem + 2.4vw, 3.15rem);
-      line-height: 1.06;
+      font-size: clamp(1.45rem, 1.05rem + 1.85vw, 2.55rem);
+      line-height: 1.08;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #e56f2b;
     }
-    .skill-detail-tag {
+    .hero-copy__brand--skill {
+      display: inline-block;
+      background: linear-gradient(90deg, #ea580c 0%, #f59e0b 48%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    /* scripts.js 会把标题拆成 .animate-word；子节点继承 transparent 会导致「有动画但看不见」 */
+    .hero-copy__brand--skill .animate-word {
+      background: linear-gradient(90deg, #ea580c 0%, #f59e0b 48%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy__brand--skill .animate-space {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: rgba(31, 31, 28, 0.28);
+      -webkit-text-fill-color: rgba(31, 31, 28, 0.28);
+    }
+    .tag.detail-hero__tag {
       display: inline-flex;
       align-items: center;
+      gap: 0.35rem;
       border-radius: 999px;
       border: 1px solid rgba(217, 119, 87, 0.32);
       background: rgba(255, 239, 230, 0.84);
       color: #b85e33;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.14rem 0.52rem;
+      padding: 0.2rem 0.55rem 0.2rem 0.45rem;
       white-space: nowrap;
     }
-    .skill-detail-desc {
-      margin: 0 0 1rem;
-      max-width: 66ch;
-      font-size: clamp(1rem, 0.96rem + 0.22vw, 1.14rem);
-      line-height: 1.72;
+    .tag.detail-hero__tag .icon {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      opacity: 0.85;
     }
-    .skill-detail-meta {
+    .detail-hero__subtitle {
+      margin: 0 0 clamp(1.45rem, 1.15rem + 1.1vw, 2.1rem);
+      max-width: 66ch;
+      font-size: clamp(0.9rem, 0.86rem + 0.18vw, 1.02rem);
+      line-height: 1.72;
+      color: rgba(31, 31, 28, 0.88);
+    }
+    .detail-hero__stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.9rem;
-      color: rgba(31, 31, 28, 0.72);
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.15rem;
+      font-weight: 400;
     }
-    .skill-detail-meta strong {
-      margin-left: 0.16rem;
-      color: #d0632f;
-      font-weight: 700;
-    }
-    .skill-install {
-      border: 1px solid rgba(20, 20, 20, 0.12);
-      border-radius: 18px;
-      background: #fffdf7;
-      padding: 1rem;
-      box-shadow: 0 8px 26px rgba(29, 20, 13, 0.06);
-    }
-    .skill-author {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 0.72rem;
+    .stat {
+      display: inline-flex;
       align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 400;
     }
-    .skill-avatar {
+    .stat .icon {
+      width: 1.05em;
+      height: 1.05em;
+      flex-shrink: 0;
+    }
+    .stat--heat {
+      color: #ea580c;
+    }
+    .stat--heat .icon {
+      color: #ea580c;
+      opacity: 1;
+    }
+    .stat--heat .stat__label,
+    .stat--heat .stat__value {
+      color: #ea580c;
+      font-weight: 400;
+    }
+    .stat--muted {
+      color: rgba(90, 86, 78, 0.72);
+    }
+    .stat--muted .icon {
+      color: rgba(90, 86, 78, 0.45);
+      opacity: 1;
+    }
+    .stat--muted .stat__label {
+      font-weight: 400;
+      color: rgba(90, 86, 78, 0.55);
+    }
+    .stat--muted .stat__value {
+      font-weight: 400;
+      color: rgba(90, 86, 78, 0.72);
+    }
+    .stat__label + .stat__value {
+      margin-left: 0.2em;
+    }
+    .detail-panel {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      border-radius: 20px;
+      background: #fff;
+      padding: clamp(1.1rem, 1rem + 0.5vw, 1.45rem);
+      box-shadow: 0 10px 40px rgba(25, 18, 12, 0.08), 0 2px 8px rgba(25, 18, 12, 0.04);
+    }
+    .detail-panel__repo--link {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.72rem;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 14px;
+      padding: 0.35rem;
+      margin: -0.35rem;
+      transition: background 160ms ease;
+    }
+    .detail-panel__repo--link:hover {
+      background: rgba(217, 119, 87, 0.08);
+    }
+    .detail-panel__repo-avatar--badge {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 10px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
-      color: #fff;
-      font-size: 0.77rem;
-      font-weight: 700;
+      font-size: 0.66rem;
+      font-weight: 800;
       letter-spacing: 0.02em;
-      background: linear-gradient(135deg, #45174f, #202040 56%, #d0682d);
+      line-height: 1;
+      color: #fafaf8;
+      background: #141414;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      user-select: none;
     }
-    .skill-author-name {
+    .detail-panel__repo-main {
+      min-width: 0;
+    }
+    .detail-panel__repo-name {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
-    .skill-author-repo {
-      margin: 0.14rem 0 0;
-      font-size: 0.82rem;
+    .detail-panel__repo-short {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.2rem;
+      font-size: 0.76rem;
       color: rgba(31, 31, 28, 0.66);
       word-break: break-word;
     }
-    .skill-command {
-      margin-top: 0.92rem;
-      border: 1px solid rgba(20, 20, 20, 0.12);
-      border-radius: 12px;
-      background: #fff;
-      padding: 0.72rem;
-      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-      font-size: 0.75rem;
-      line-height: 1.5;
-      overflow-x: auto;
-      white-space: nowrap;
+    .detail-panel__repo-short .icon {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      opacity: 0.65;
     }
-    .skill-download {
-      margin-top: 0.85rem;
+    .detail-panel__actions {
+      margin-top: 1rem;
+    }
+    .detail-panel__download {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    /* npx 条：白底胶囊 + 浅桃复制键（不用右侧渐变遮罩，避免盖住命令文案） */
+    .detail-panel__npx {
+      position: relative;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      border: 1px solid rgba(20, 20, 20, 0.12);
-      border-radius: 12px;
+      gap: 0;
+      border: 1px solid rgba(20, 20, 20, 0.07);
+      border-radius: 999px;
       background: #fff;
-      padding: 0.8rem 0.85rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #1f1f1c;
-      text-decoration: none;
-      transition: border-color 180ms ease, transform 180ms ease;
+      box-shadow: 0 1px 2px rgba(25, 18, 12, 0.04);
+      padding: 4px 5px 4px 14px;
+      overflow: hidden;
     }
-    .skill-download:hover {
-      border-color: rgba(217, 119, 87, 0.45);
+    /* 复制键左侧：透明 → 白，与命令区衔接；不占 flex，避免压住可点区域 */
+    .detail-panel__npx-fade {
+      position: absolute;
+      top: 4px;
+      right: calc(5px + 2.4rem);
+      bottom: 4px;
+      width: 1.35rem;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #fff 72%, #fff 100%);
+    }
+    .detail-panel__npx-scroll {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: 0.5rem calc(0.55rem + 1.35rem) 0.5rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      background: transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+    .detail-panel__npx-scroll::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .detail-panel__npx-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      line-height: 1.5;
+      white-space: pre;
+      display: block;
+      color: #141414;
+    }
+    .detail-panel__npx-copy {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border: none;
+      border-radius: 12px;
+      margin-left: 2px;
+      background: #fff0e6;
+      color: rgba(31, 31, 28, 0.55);
+      cursor: pointer;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .detail-panel__npx-copy:hover {
+      background: #ffe0d0;
+      color: #c2410c;
+    }
+    .detail-panel__npx-copy:active {
+      transform: scale(0.96);
+    }
+    .detail-panel__npx-copy .icon {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    .btn--download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.82rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      background: linear-gradient(105deg, #fb923c 0%, #f97316 28%, #f43f5e 72%, #ec4899 100%);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(244, 63, 94, 0.28);
+      transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+    .btn--download:hover {
+      filter: brightness(1.05) saturate(1.05);
       transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(244, 63, 94, 0.35);
+    }
+    .btn--download .icon {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex-shrink: 0;
+    }
+    .btn__loading {
+      display: none;
+    }
+    /* 正文区：对齐 skill-cn 教程式排版（浅底、小号字、深色代码块） */
+    .skill-detail-body {
+      margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+      padding: clamp(1.25rem, 1rem + 1vw, 1.85rem) 30px clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: rgba(31, 31, 28, 0.92);
+      background: #fff9f5;
+      border-radius: 16px;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      box-shadow: 0 4px 24px rgba(25, 18, 12, 0.04);
+    }
+    .skill-detail-body__source {
+      margin: 0 0 1.35rem;
+      font-size: 0.8rem;
+      color: rgba(31, 31, 28, 0.55);
+    }
+    .skill-detail-body__source a {
+      color: #c2410c;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(194, 65, 12, 0.28);
+    }
+    .skill-detail-body__source a:hover {
+      color: #9a3412;
+      border-bottom-color: rgba(154, 52, 18, 0.45);
+    }
+    .skill-detail-body__h2 {
+      margin: 1.65rem 0 0.65rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #1f1f1c;
+      line-height: 1.35;
+    }
+    .skill-detail-body__h2:first-of-type {
+      margin-top: 0;
+    }
+    .skill-detail-body__h3 {
+      margin: 1.15rem 0 0.4rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #292824;
+    }
+    .skill-detail-body p {
+      margin: 0 0 0.85rem;
+    }
+    .skill-detail-body ul,
+    .skill-detail-body ol {
+      margin: 0 0 0.9rem;
+      padding-left: 1.25rem;
+    }
+    .skill-detail-body li {
+      margin-bottom: 0.35rem;
+    }
+    .skill-detail-body li::marker {
+      color: rgba(194, 65, 12, 0.55);
+    }
+    .skill-detail-body a {
+      color: #c2410c;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(194, 65, 12, 0.25);
+    }
+    .skill-detail-body a:hover {
+      color: #9a3412;
+    }
+    .skill-detail-body__pre {
+      margin: 0.75rem 0 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: #1e2430;
+      color: #e8e4df;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      line-height: 1.58;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .skill-detail-body__pre::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .skill-detail-body__pre code {
+      font-family: inherit;
+      white-space: pre;
+      display: block;
+      color: inherit;
     }
     @media (max-width: 991px) {
-      .skill-detail-card {
+      .hero__inner--detail {
         grid-template-columns: 1fr;
+      }
+    }
+    /* 窄屏：避免 npx 一行里命令与复制键抢宽、白渐变压字；改为上下布局 */
+    @media (max-width: 540px) {
+      .detail-panel__npx {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 14px;
+        padding: 8px 10px 10px;
+        gap: 8px;
+      }
+      .detail-panel__npx-fade {
+        display: none;
+      }
+      .detail-panel__npx-scroll {
+        padding: 0.45rem 0.5rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .detail-panel__npx-copy {
+        align-self: flex-end;
+        margin-left: 0;
+      }
+      .skill-detail-body {
+        padding-left: clamp(16px, 5vw, 30px);
+        padding-right: clamp(16px, 5vw, 30px);
       }
     }
   </style>
@@ -231,34 +529,151 @@
     <section id="main" class="skill-detail-page">
       <div class="u-container">
         <a class="skill-detail-back" href="skills.html">← 返回 Skill 列表</a>
-        <article class="skill-detail-card">
-          <div>
-            <div class="skill-detail-head">
-              <h1 id="skillTitle" class="skill-detail-title">ui-ux-pro-max</h1>
-              <span id="skillTag" class="skill-detail-tag">设计</span>
+        <div class="hero__inner hero__inner--detail">
+          <div class="hero-copy hero-copy--detail">
+            <div class="detail-hero__title-row">
+              <h1 class="detail-hero__title">
+                <span id="skillTitle" class="hero-copy__brand hero-copy__brand--skill">ui-ux-pro-max</span>
+              </h1>
+              <span class="tag detail-hero__tag">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag icon" aria-hidden="true">
+                  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
+                  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                </svg>
+                <span id="skillTag">设计</span>
+              </span>
             </div>
-            <p id="skillDesc" class="skill-detail-desc">
-              UI UX Pro Max 是一个给 AI 编程助手用的 UI / UX 设计专家 Skill。
-            </p>
-            <div class="skill-detail-meta">
-              <span>🔥 热度 <strong id="skillHeat">0</strong></span>
-              <span>☆ Star <strong id="skillStar">—</strong></span>
-              <span>🗓 Update <strong id="skillUpdate">—</strong></span>
+            <p id="skillDesc" class="detail-hero__subtitle">UI UX Pro Max 是一个给 AI 编程助手用的 UI / UX 设计专家 Skill。</p>
+            <div class="detail-hero__stats" aria-label="热度与 Star">
+              <span class="stat stat--heat" aria-label="热度">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame icon" aria-hidden="true">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                </svg>
+                <span class="stat__label">热度</span><span id="skillHeat" class="stat__value">0</span>
+              </span>
+              <span class="stat stat--muted" aria-label="Stars">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star icon" aria-hidden="true">
+                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                </svg>
+                <span class="stat__label">Star</span><span id="skillStar" class="stat__value">—</span>
+              </span>
             </div>
           </div>
-          <aside class="skill-install">
-            <div class="skill-author">
-              <div id="avatarBadge" class="skill-avatar">?</div>
-              <div>
-                <p id="authorName" class="skill-author-name">—</p>
-                <p id="authorRepo" class="skill-author-repo">—</p>
+          <aside class="detail-panel" aria-label="操作区">
+            <a id="repoHomeLink" class="detail-panel__repo detail-panel__repo--link" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="打开仓库主页">
+              <div id="repoAvatar" class="detail-panel__repo-avatar--badge" aria-hidden="true">AI</div>
+              <div class="detail-panel__repo-main">
+                <div id="authorName" class="detail-panel__repo-name">—</div>
+                <span class="detail-panel__repo-short">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link2 icon" aria-hidden="true">
+                    <path d="M9 17H7A5 5 0 0 1 7 7h2"></path>
+                    <path d="M15 7h2a5 5 0 1 1 0 10h-2"></path>
+                    <line x1="8" x2="16" y1="12" y2="12"></line>
+                  </svg>
+                  <span id="authorRepo">—</span>
+                </span>
+              </div>
+            </a>
+            <div class="detail-panel__actions">
+              <div class="detail-panel__download">
+                <div class="detail-panel__npx" data-unsupported="false">
+                  <div class="detail-panel__npx-scroll" aria-label="npx 命令（可选中复制）">
+                    <code id="skillCommand" class="detail-panel__npx-code">npx skills</code>
+                  </div>
+                  <div class="detail-panel__npx-fade" aria-hidden="true"></div>
+                  <button class="detail-panel__npx-copy" type="button" aria-label="复制 npx 下载指令" title="复制">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy icon" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                    </svg>
+                  </button>
+                </div>
+                <a id="downloadLink" class="btn btn--primary btn--download detail-panel__download-btn" href="https://www.skill-cn.com/" target="_blank" rel="noopener noreferrer">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download icon" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" x2="12" y1="15" y2="3"></line>
+                  </svg>
+                  <span class="btn__label">下载 SKILL 包</span>
+                  <span class="btn__loading" aria-hidden="true"></span>
+                </a>
               </div>
             </div>
-            <div id="skillCommand" class="skill-command">npx skills</div>
-            <a id="downloadLink" class="skill-download" href="https://www.skill-cn.com/" target="_blank" rel="noopener noreferrer">
-              <span>前往官网</span><span>↗</span>
-            </a>
           </aside>
+        </div>
+
+        <article class="skill-detail-body" id="skill-body" lang="zh-CN">
+          <p class="skill-detail-body__source">
+            以下正文摘录整理自
+            <a href="https://www.skill-cn.com/skill/8" target="_blank" rel="noreferrer">Skill Hub 中国 · skill-creator</a>
+            ，与英文 SKILL.md 要点对应；完整排版与更新以原文为准。
+          </p>
+
+          <h2 class="skill-detail-body__h2">1. 什么是 skill-creator？</h2>
+          <p>
+            <strong>skill-creator</strong> 是面向 AI 编程助手（如 Claude Code）的
+            <strong>Agent Skill</strong>：指导你如何<strong>创建、迭代、评估与打包</strong>可用的
+            Skills，让智能体按结构化流程完成「从想法到可安装技能包」的落地。
+          </p>
+
+          <h2 class="skill-detail-body__h2">2. SKILL.md 里如何描述它？</h2>
+          <p>
+            官方在元数据中将其概括为：用于<strong>从零编写 Skill、修改与优化既有 Skill、运行评测、做性能对比与方差分析、优化触发描述</strong>等场景。触发时应覆盖「何时该用本 Skill」与「具体能做什么」，描述可略「主动」一些，以减少模型漏触发的情况。
+          </p>
+
+          <h2 class="skill-detail-body__h2">3. 从想法到可用 Skill 的主线</h2>
+          <ol>
+            <li>明确 Skill 要解决的问题与大致工作方式；</li>
+            <li>写出 SKILL.md 草稿（含 name、description、正文与可选资源）；</li>
+            <li>准备若干真实风格的测试提示，在<strong>挂载本 Skill</strong> 的代理上跑通；</li>
+            <li>与用户一起做<strong>定性 + 定量</strong>评估，必要时补充 eval、用仓库内脚本生成评审视图；</li>
+            <li>根据反馈改写 Skill，必要时扩大测试集、重复迭代；</li>
+            <li>满意后可再做<strong>描述优化</strong>，并打包为可分发的技能包。</li>
+          </ol>
+          <p>若用户已有草稿，可直接进入「评测—迭代」循环；也可在对方不需要重度评测时保持轻量协作。</p>
+
+          <h2 class="skill-detail-body__h2">4. 推荐目录结构</h2>
+          <p>一个典型 Skill 仓库可组织为（节选）：</p>
+          <pre class="skill-detail-body__pre"><code>skill-name/
+├── SKILL.md          # 必填：YAML 元数据 + Markdown 说明
+└── Bundled Resources/（可选）
+    ├── scripts/      # 可执行脚本，做确定性/重复任务
+    ├── references/   # 按需加载的参考文档
+    └── assets/       # 模板、字体等产出用资源</code></pre>
+
+          <h2 class="skill-detail-body__h2">5. 三层加载与写作提示</h2>
+          <ul>
+            <li><strong>元数据</strong>（name + description）常驻上下文，约百词量级；</li>
+            <li><strong>SKILL.md 正文</strong>在 Skill 被触发时进入上下文，宜控制体量（如理想情况下 &lt;500 行）；</li>
+            <li><strong>打包资源</strong>按需在上下文中展开，体量可更大，可由脚本执行而不必整段读入。</li>
+          </ul>
+          <p>
+            多域名/多框架场景可按变体拆分 <code style="background: rgba(0,0,0,0.06); padding: 0.12em 0.35em; border-radius: 4px; font-size: 0.88em">references/aws.md</code> 等文件，由 SKILL.md 指引模型读取对应分支说明。
+          </p>
+
+          <h2 class="skill-detail-body__h2">6. 测试用例与 evals.json（示意）</h2>
+          <p>初版可先只写提示词，断言在后续迭代再补。例如：</p>
+          <pre class="skill-detail-body__pre"><code>{
+  "skill_name": "example-skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用户的任务描述……",
+      "expected_output": "期望结果说明……",
+      "files": []
+    }
+  ]
+}</code></pre>
+
+          <h2 class="skill-detail-body__h2">7. 常见问题（摘自 Skill Hub）</h2>
+          <h3 class="skill-detail-body__h3">skill-creator 怎么用？</h3>
+          <p>
+            在 Skill Hub 下载 SKILL.md 后放入项目目录，由 Agent 自动识别加载；也可结合站内<strong>实践案例</strong>参考真实用法（原文页含「热门实践」等模块）。
+          </p>
+          <h3 class="skill-detail-body__h3">和 superpowers 有何区别？</h3>
+          <p>
+            二者同属编程类 Skill：<strong>skill-creator</strong>侧重「如何写好、测好、包好一个 Skill」；<strong>superpowers</strong>更偏一整套可组合的编码代理工作流与启动指令。可按场景择一或组合使用。
+          </p>
         </article>
       </div>
     </section>
@@ -271,8 +686,8 @@
             <div class="custom-footer-logo">D.PORT</div>
             <div class="custom-footer-copy">© 2026 版权所有 · 灵点</div>
           </div>
-          <div>
-            <div class="custom-footer-col-title">个人站导航</div>
+          <div class="custom-footer-col custom-footer-col--nav">
+            <div class="custom-footer-col-title">作品导航</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="motion-design.html">动效设计</a></li>
@@ -281,7 +696,7 @@
               <li><a href="design-direction.html">设计风向</a></li>
             </ul>
           </div>
-          <div>
+          <div class="custom-footer-col custom-footer-col--social">
             <div class="custom-footer-col-title">社交媒体</div>
             <ul class="custom-footer-list">
               <li><a href="#" target="_blank" rel="noreferrer">小红书</a></li>
@@ -344,7 +759,7 @@
     src="https://hubspotonwebflow.com/assets/js/form-124.js"
     type="text/javascript"
   ></script>
-  <script src="./js/skills-data.js"></script>
+  <script src="./js/skills-data.js?v=20260504"></script>
   <script>
     (function () {
       var all = Array.isArray(window.SKILL_ITEMS) ? window.SKILL_ITEMS : [];
@@ -365,19 +780,18 @@
         desc: params.get("desc") || base.desc || "",
         heat: params.get("heat") || base.heat || "0",
         star: params.get("star") || base.star || "—",
-        update: params.get("update") || base.update || "—",
         owner: params.get("owner") || base.owner || "—",
         repo: params.get("repo") || base.repo || "—",
         command: params.get("cmd") || base.command || "npx skills",
         downloadUrl: params.get("url") || base.downloadUrl || "https://www.skill-cn.com/"
       };
 
-      var avatar = detail.owner
-        .split(/\s+/)
-        .map(function (p) { return p.charAt(0) || ""; })
-        .join("")
-        .slice(0, 3)
-        .toUpperCase();
+      var repoSlug = typeof detail.repo === "string" ? detail.repo.trim() : "";
+      var repoHome =
+        repoSlug && repoSlug.indexOf("/") !== -1
+          ? "https://github.com/" + repoSlug
+          : "https://github.com/";
+      var repoOwnerSlug = repoSlug.split("/")[0] || "";
 
       document.title = detail.title + " - Skill 详情";
       document.getElementById("skillTitle").textContent = detail.title;
@@ -385,12 +799,44 @@
       document.getElementById("skillDesc").textContent = detail.desc;
       document.getElementById("skillHeat").textContent = detail.heat;
       document.getElementById("skillStar").textContent = detail.star;
-      document.getElementById("skillUpdate").textContent = detail.update;
       document.getElementById("authorName").textContent = detail.owner;
       document.getElementById("authorRepo").textContent = detail.repo;
-      document.getElementById("avatarBadge").textContent = avatar || "?";
+      var repoLink = document.getElementById("repoHomeLink");
+      repoLink.setAttribute("href", repoHome);
+      function repoBadgeText(owner, slug) {
+        var o = (owner || "").toLowerCase();
+        if (o.indexOf("anthropic") !== -1) return "AI";
+        var parts = (owner || "").trim().split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase().slice(0, 2);
+        }
+        var head = (slug.split("/")[0] || owner || "?").replace(/[^a-zA-Z0-9]/g, "");
+        if (head.length >= 2) return head.slice(0, 2).toUpperCase();
+        return (owner || "?").replace(/\s/g, "").slice(0, 2).toUpperCase() || "?";
+      }
+      document.getElementById("repoAvatar").textContent = repoBadgeText(detail.owner, repoSlug);
       document.getElementById("skillCommand").textContent = detail.command;
       document.getElementById("downloadLink").setAttribute("href", detail.downloadUrl);
+
+      var skillBody = document.getElementById("skill-body");
+      if (skillBody) {
+        skillBody.hidden = key !== "skill-creator";
+      }
+
+      var copyBtn = document.querySelector(".detail-panel__npx-copy");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var cmd = document.getElementById("skillCommand");
+          var text = cmd ? cmd.textContent : "";
+          if (!text || !navigator.clipboard || !navigator.clipboard.writeText) return;
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.setAttribute("title", "已复制");
+            setTimeout(function () {
+              copyBtn.setAttribute("title", "复制");
+            }, 2000);
+          });
+        });
+      }
     })();
   </script>
   <link href="./css/custom-overrides.css" rel="stylesheet" />
