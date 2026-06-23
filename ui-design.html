@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
     rel="stylesheet"
   />
   <link
@@ -52,29 +52,432 @@
     .ui-page {
       padding-bottom: 96px;
     }
-    .ui-lead-wrap {
-      margin-top: 28px;
-      margin-bottom: 8px;
-      max-width: 72ch;
+    /* 与导航栏下沿贴齐：去掉编辑部区块默认顶 padding */
+    .newsroom-page.ui-page {
+      padding-top: 0;
     }
-    .ui-lead-title {
-      margin: 0 0 12px;
-      font-size: clamp(32px, 4.2vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: #191919;
+    /* UI 案例展示条：文案 + 三列画墙；纵向位移由 GSAP ScrollTrigger scrub 绑定滚动 */
+    .affinity-made {
+      --am-guide: 1px solid rgba(0, 0, 0, 0.12);
+      --am-item-radius: 8px;
+      --am-gap: clamp(28px, 5vw, 56px);
+      /* 左右边与上方 ui-grid 同源：与 .u-container 一致（max-width: var(--container--main) + margin-inline: auto） */
+      --am-pl: max(0px, calc((100% - var(--container--main)) / 2));
+      --am-pr: max(0px, calc((100% - var(--container--main)) / 2));
+      --am-inner: min(100%, var(--container--main));
+      --am-col1-w: calc((var(--am-inner) - var(--am-gap)) * 0.42);
+      /* 文案列上下内边距：顶线与标题上沿对齐；与 copy-col padding 同步 */
+      --copy-pt: clamp(56px, 9vw, 96px);
+      --copy-pb: clamp(56px, 9vw, 96px);
+      /* 第二条竖线：与文案列右缘（字形/联系块最右）对齐；无 JS 时用首列栅格右缘 */
+      --am-div: calc(var(--am-pl) + var(--am-col1-w));
+      position: relative;
+      margin-top: 0;
+      margin-bottom: 12px;
+      padding: 0;
+      background: #f6f6f6;
+      border-radius: 0;
+      overflow: hidden;
+      width: 100%;
+      height: 480px;
+      box-sizing: border-box;
     }
-    .ui-lead-desc {
+    /* 竖线两条：① 左边界；② left: var(--am-div)（第二条单独用 ::after，避免 box-shadow + calc 与复杂 --am-pl 组合失效） */
+    .affinity-made::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--am-pl);
+      width: 0;
+      margin-left: -0.5px;
+      padding: 0;
+      border: none;
+      border-left: var(--am-guide);
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .affinity-made::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--am-div);
+      width: 0;
+      margin-left: -0.5px;
+      padding: 0;
+      border: none;
+      border-left: var(--am-guide);
+      box-sizing: border-box;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .affinity-made__layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+      gap: var(--am-gap);
+      align-items: stretch;
+      height: 100%;
+      min-height: 0;
+      box-sizing: border-box;
+      /* width / max-width / margin：由附带类 .u-container 提供，与 ui-grid 外层一致 */
+    }
+    /* 横线挂在 section：须在 .affinity-made__layout（z-index:2）之下，画墙才能盖住线条 */
+    .affinity-made__hline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 0;
       margin: 0;
-      font-size: 18px;
+      padding: 0;
+      border: none;
+      border-top: var(--am-guide);
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+      box-sizing: border-box;
+    }
+    .affinity-made__hline--top {
+      top: var(--copy-pt);
+    }
+    .affinity-made__hline--bottom {
+      bottom: var(--copy-pb);
+    }
+    .affinity-made__copy-col {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      min-height: 0;
+      padding-right: 0;
+      padding-top: var(--copy-pt);
+      padding-bottom: var(--copy-pb);
+      box-sizing: border-box;
+      margin-right: 0;
+      width: auto;
+      max-width: 100%;
+    }
+    .affinity-made__title {
+      margin: 0 0 clamp(28px, 4.5vw, 48px);
+      width: fit-content;
+      max-width: 100%;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #0a0a0a;
+    }
+    .affinity-made__quote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: "Noto Serif SC", Georgia, "PingFang SC", serif;
+      font-size: 16px;
+      font-weight: 400;
       line-height: 1.55;
-      color: #4a4a4a;
+      color: #141413;
+      width: 100%;
+    }
+    .affinity-made__quote p {
+      margin: 0;
+      text-align: justify;
+    }
+    .affinity-made__copy-col .newsroom-contacts {
+      margin-top: clamp(20px, 3.5vw, 36px);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .affinity-made__copy-col .newsroom-contact {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .affinity-made__copy-col .newsroom-contact:last-child {
+      border-bottom: none;
+    }
+    .affinity-made__copy-col .newsroom-contact-label,
+    .affinity-made__copy-col .newsroom-contact-value {
+      font-size: 14px;
+    }
+    .affinity-made__masonry {
+      --masonry-gap: 16px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      align-self: stretch;
+      gap: var(--masonry-gap);
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      max-height: 100%;
+      box-sizing: border-box;
+    }
+    .affinity-made__column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    /* 桌面 / 平板：与原先一致，轨道内逐项占位且不收缩 */
+    .affinity-made__slide {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      width: 100%;
+    }
+    /* 桌面：图+卡仍纵向排列；手机横排见 ≤767px */
+    .affinity-made__slide--split {
+      display: flex;
+      flex-direction: column;
+      gap: var(--masonry-gap);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .affinity-made__track {
+      display: flex;
+      flex-direction: column;
+      gap: var(--masonry-gap);
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      will-change: transform;
+    }
+    .affinity-made__track--col1 {
+      transform: translateY(8%);
+    }
+    .affinity-made__track--col2 {
+      transform: translateY(-24%);
+    }
+    .affinity-made__track--col3 {
+      transform: translateY(4%);
+    }
+    img.affinity-made__fig {
+      margin: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--am-item-radius);
+      background: #ececec;
+      overflow: hidden;
+    }
+    .affinity-made__card {
+      border-radius: var(--am-item-radius);
+      overflow: hidden;
+      padding: clamp(16px, 2.8vw, 24px);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 4px;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    .affinity-made__card--purple {
+      background: linear-gradient(155deg, #5a4fcf 0%, #3d2b8a 55%, #2d1f66 100%);
+      color: #e8e4ff;
+    }
+    .affinity-made__card--orange {
+      background: linear-gradient(155deg, #e85d2a 0%, #c44a1a 55%, #a33a10 100%);
+      color: #ffe8dc;
+    }
+    .affinity-made__card--green {
+      background: linear-gradient(165deg, #1a4a2e 0%, #0f2e1a 100%);
+      color: #fff;
+    }
+    .affinity-made__card--light {
+      background: #f9f9f6;
+      color: #1e1e1d;
+      border: 1px solid #ecece5;
+    }
+    .affinity-made__card--light .affinity-made__card-name {
+      color: #1e1e1d;
+    }
+    .affinity-made__card--light .affinity-made__card-sub {
+      color: #54544d;
+    }
+    .affinity-made__card-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .affinity-made__card-name {
+      font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .affinity-made__card-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .affinity-made__metric-num {
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+    .affinity-made__metric-bar {
+      height: 3px;
+      width: 48%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.15));
+      opacity: 0.9;
+    }
+    @media screen and (max-width: 991px) {
+      /* 单列时勿再用固定 480px + overflow:hidden，否则会裁切下方画墙/横滑卡片 */
+      .affinity-made {
+        height: auto;
+        overflow: visible;
+      }
+      .affinity-made__layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: 0;
+      }
+      .affinity-made::before,
+      .affinity-made::after {
+        display: none;
+      }
+      .affinity-made__hline {
+        display: none;
+      }
+      .affinity-made__masonry {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        align-self: start;
+      }
+    }
+    @media screen and (max-width: 991px) and (min-width: 768px) {
+      .affinity-made__masonry {
+        flex-wrap: wrap;
+      }
+      .affinity-made__column {
+        flex: 1 1 calc(50% - var(--masonry-gap) / 2);
+        max-width: calc(50% - var(--masonry-gap) / 2);
+      }
+      .affinity-made__column:last-child:nth-child(odd) {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .affinity-made__copy-col {
+        padding-bottom: 0;
+      }
+      /* 手机：横向滑动容器 */
+      .affinity-made__masonry {
+        --masonry-gap: 16px;
+        --am-mobile-item-h: clamp(200px, 80vw, 500px);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: 100vw;
+        max-width: 100vw;
+        margin-inline: calc(50% - 50vw);
+        gap: var(--masonry-gap);
+        padding-inline: var(--masonry-gap);
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--masonry-gap);
+        align-items: flex-start;
+        box-sizing: border-box;
+      }
+      /* 把列和轨道都摊平，让所有子元素直接在容器里排列 */
+      .affinity-made__column,
+      .affinity-made__track,
+      .affinity-made__slide {
+        display: contents;
+      }
+      /* 只有 split-slide 保持为容器 */
+      .affinity-made__slide--split {
+        display: flex !important;
+        flex-direction: row;
+        align-items: stretch;
+        gap: var(--masonry-gap);
+        flex: 0 0 auto;
+        box-sizing: border-box;
+        width: max-content;
+        max-width: 100vw;
+        min-width: 0;
+        height: var(--am-mobile-item-h);
+        min-height: var(--am-mobile-item-h);
+        max-height: var(--am-mobile-item-h);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* ============== 所有卡片：高度与图片一致，竖向1:2（宽:高=1:2） ============== */
+      .affinity-made__card {
+        width: calc(var(--am-mobile-item-h) / 2) !important;
+        min-width: calc(var(--am-mobile-item-h) / 2) !important;
+        max-width: calc(var(--am-mobile-item-h) / 2) !important;
+        height: var(--am-mobile-item-h) !important;
+        min-height: var(--am-mobile-item-h) !important;
+        max-height: var(--am-mobile-item-h) !important;
+        border-radius: var(--am-item-radius);
+        overflow: hidden;
+        box-shadow: none;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        flex-grow: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        gap: 4px !important;
+        padding: clamp(16px, 2.8vw, 24px) !important;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* ============== 所有图片：高度统一 ============== */
+      .affinity-made__masonry img.affinity-made__fig {
+        box-sizing: border-box;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        border-radius: var(--am-item-radius);
+        overflow: hidden;
+        height: var(--am-mobile-item-h) !important;
+        min-height: var(--am-mobile-item-h) !important;
+        max-height: var(--am-mobile-item-h) !important;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+        object-position: center;
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        flex-grow: 0;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* split 里的图片和卡片不要单独的吸附 */
+      .affinity-made__slide--split img,
+      .affinity-made__slide--split .affinity-made__card {
+        scroll-snap-align: unset !important;
+      }
+      .affinity-made__track--col1,
+      .affinity-made__track--col2,
+      .affinity-made__track--col3 {
+        transform: none;
+      }
     }
     .ui-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
-      margin-top: 32px;
+      margin-top: 60px;
     }
     .ui-card {
       display: flex;
@@ -93,38 +496,20 @@
       box-shadow: 0 14px 28px rgba(17, 17, 17, 0.06);
     }
     .ui-cover {
-      background: #ecece5;
-      padding: 16px;
-      height: 200px;
-    }
-    .ui-cover-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      background: linear-gradient(120deg, #f3f5ff 0%, #f8fbff 45%, #dce5ff 100%);
       position: relative;
+      flex-shrink: 0;
+      height: 200px;
+      padding: 0;
+      margin: 0;
+      background: linear-gradient(125deg, #e8ecf8 0%, #dce6ff 50%, #cfd9ff 100%);
       overflow: hidden;
     }
-    .ui-cover-inner::before,
-    .ui-cover-inner::after {
-      content: "";
-      position: absolute;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(30, 30, 30, 0.08);
-      border-radius: 8px;
-    }
-    .ui-cover-inner::before {
-      width: 72%;
-      height: 40%;
-      left: 12px;
-      top: 14px;
-    }
-    .ui-cover-inner::after {
-      width: 56%;
-      height: 42%;
-      right: 10px;
-      bottom: 12px;
+    .ui-cover-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
     .ui-card-body {
       padding: 18px 18px 16px;
@@ -134,15 +519,16 @@
       flex: 1;
     }
     .ui-card-body h3 {
-      margin: 0;
-      font-size: 24px;
-      line-height: 1.25;
+      margin: 10px 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
       letter-spacing: -0.01em;
       color: #1e1e1d;
     }
     .ui-card-body p {
       margin: 0;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.55;
       color: #54544d;
     }
@@ -158,6 +544,7 @@
       inset: 0;
       border-radius: inherit;
       z-index: 2;
+      background: transparent;
     }
     .ui-card-link:focus-visible {
       outline: 2px solid #1f1f1b;
@@ -174,12 +561,6 @@
       }
       .ui-grid {
         grid-template-columns: 1fr;
-      }
-      .ui-lead-title {
-        font-size: 34px;
-      }
-      .ui-lead-desc {
-        font-size: 16px;
       }
     }
   </style>
@@ -341,38 +722,197 @@
     </div>
 
     <section id="main" class="newsroom-page ui-page">
-      <div class="u-container">
-        <div class="newsroom-header">
-          <h1 class="newsroom-title">UI 设计与产品体验实践</h1>
-          <div class="newsroom-contacts">
-            <a class="newsroom-contact" href="mailto:press@anthropic.com">
-              <span class="newsroom-contact-label">项目合作</span>
-              <span class="newsroom-contact-value">press@anthropic.com</span>
-            </a>
-            <a class="newsroom-contact" href="mailto:support@anthropic.com">
-              <span class="newsroom-contact-label">方案咨询</span>
-              <span class="newsroom-contact-value">support@anthropic.com</span>
-            </a>
-            <a class="newsroom-contact" href="#">
-              <span class="newsroom-contact-label">能力材料</span>
-              <span class="newsroom-contact-value"
-                >下载界面规范、流程图与交互说明</span
-              >
-            </a>
+      <!-- 第二条竖线：默认由底部脚本写 --am-div；若只改 CSS 不生效，可在 section 上加 data-am-div-css-only -->
+      <section
+        class="affinity-made"
+        aria-labelledby="affinity-made-heading"
+        lang="zh-CN"
+        data-affinity-parallax
+      >
+        <div class="affinity-made__layout u-container">
+          <div class="affinity-made__copy-col">
+            <h2 id="affinity-made-heading" class="affinity-made__title">UI设计界面亲和力与系统化交付</h2>
+            <blockquote class="affinity-made__quote">
+              <p>
+                在迭代密集的产品节奏里，我们选择把网格、版式与组件语言前置。通过统一的界面范式与可复用的设计资产，复杂后台与多端触点也能保持同一套阅读舒适度和操作直觉。
+              </p>
+            </blockquote>
+            <div class="newsroom-contacts">
+              <a class="newsroom-contact" href="mailto:press@anthropic.com">
+                <span class="newsroom-contact-label">项目合作</span>
+                <span class="newsroom-contact-value">press@anthropic.com</span>
+              </a>
+              <a class="newsroom-contact" href="mailto:support@anthropic.com">
+                <span class="newsroom-contact-label">方案咨询</span>
+                <span class="newsroom-contact-value">support@anthropic.com</span>
+              </a>
+              <a class="newsroom-contact" href="#">
+                <span class="newsroom-contact-label">能力材料</span>
+                <span class="newsroom-contact-value"
+                  >下载界面规范、流程图与交互说明</span
+                >
+              </a>
+            </div>
           </div>
-        </div>
+          <div
+            class="affinity-made__masonry"
+            aria-label="案例画墙，可横向滑动"
+          >
+            <div class="affinity-made__column">
+              <div class="affinity-made__track affinity-made__track--col1">
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-1.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+                <div class="affinity-made__slide affinity-made__slide--split">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-2.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  <div class="affinity-made__card affinity-made__card--purple">
+                    <span class="affinity-made__card-label">Spotlight</span>
+                    <span class="affinity-made__card-name">Conner Drake</span>
+                    <span class="affinity-made__card-sub">J.D. · Foz</span>
+                  </div>
+                </div>
+                <div class="affinity-made__slide">
+                  <div class="affinity-made__card affinity-made__card--light">
+                    <span class="affinity-made__card-label">Practice</span>
+                    <span class="affinity-made__card-name">组件与模板沉淀</span>
+                    <span class="affinity-made__card-sub">设计系统 · 可复用区块</span>
+                  </div>
+                </div>
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-3.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+              </div>
+            </div>
+            <div class="affinity-made__column">
+              <div class="affinity-made__track affinity-made__track--col2">
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-4.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+                <div class="affinity-made__slide affinity-made__slide--split">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-5.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  <div class="affinity-made__card affinity-made__card--orange">
+                    <span class="affinity-made__card-label">Featured</span>
+                    <span class="affinity-made__card-name">Aura Smith</span>
+                    <span class="affinity-made__card-sub">Editorial · Print</span>
+                  </div>
+                </div>
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-6.jpg"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+              </div>
+            </div>
+            <div class="affinity-made__column">
+              <div class="affinity-made__track affinity-made__track--col3">
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-7.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-8.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+                <div class="affinity-made__slide">
+                  <div class="affinity-made__card affinity-made__card--light">
+                    <span class="affinity-made__card-label">Ship</span>
+                    <span class="affinity-made__card-name">走查与交付说明</span>
+                    <span class="affinity-made__card-sub">可用性 · 标注与交接</span>
+                  </div>
+                </div>
+                <div class="affinity-made__slide">
+                  <img
+                      class="affinity-made__fig"
+                      src="images/ui-9.jpg"
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        <span class="affinity-made__hline affinity-made__hline--top" aria-hidden="true"></span>
+        <span class="affinity-made__hline affinity-made__hline--bottom" aria-hidden="true"></span>
+      </section>
 
-        <div class="ui-lead-wrap">
-          <h2 class="ui-lead-title">从真实项目案例中获取 UI 设计灵感</h2>
-          <p class="ui-lead-desc">
-            浏览涵盖信息架构、交互流程、组件系统与高保真落地的实战案例，看看如何把想法转成可上线的产品界面。
-          </p>
-        </div>
-
+      <div class="u-container">
+        <!-- 封面图为 Godly 站点公开的缩略图 CDN（与 https://godly.website/ 首页数据源一致）；著作权归各案例站点 -->
         <div class="ui-grid" role="list">
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/037e089b-e826-415a-b06c-c00133fd85b1.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
               <h3>为新功能构建完整的用户流程地图</h3>
@@ -384,8 +924,16 @@
             >
           </article>
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/04463d32-f814-40b8-9b9d-27a0945cc802.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
               <h3>把复杂后台信息拆成清晰的数据层级</h3>
@@ -397,8 +945,16 @@
             >
           </article>
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/08534b77-80f8-45bf-8fc1-920c932c60e9.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
               <h3>统一组件样式并沉淀可复用设计规范</h3>
@@ -410,42 +966,73 @@
             >
           </article>
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/08f30863-a547-44d8-97bf-91b65d026745.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
-              <h3>优化关键转化路径的界面反馈机制</h3>
-              <p>在注册、下单、提交等步骤强化实时反馈与错误提示，提升转化顺畅感。</p>
-              <div class="ui-meta"><span>灵点</span><span>体验优化</span></div>
+              <h3>深色沉浸式发布会落地页</h3>
+              <p>
+                对标 Godly（<span lang="en">godly.website</span>）策展中常见的 Vercel Ship、Metalab
+                一类站点：巨型标题、深色沉浸首屏与分段叙事，适合里程碑发布与品牌放大。
+              </p>
+              <div class="ui-meta"><span>灵点</span><span>落地页视觉</span></div>
             </div>
             <a class="ui-card-link w-inline-block" href="index.html#ui-design"
-              ><span class="u-sr-only">优化关键转化路径的界面反馈机制</span></a
+              ><span class="u-sr-only">深色沉浸式发布会落地页</span></a
             >
           </article>
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/19f44979-c368-4493-a257-2b0ee13d2163.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
-              <h3>将品牌调性延展到移动端界面语言</h3>
-              <p>结合品牌色、字体和图形元素，让产品在不同触点下保持统一认知。</p>
-              <div class="ui-meta"><span>灵点</span><span>移动端设计</span></div>
+              <h3>模块拼图式文档工作台</h3>
+              <p>
+                汲取 Notion、Paste 等在 Godly 索引里的版式逻辑：侧栏树状结构、块级内容与留白节奏并重，让协作与写作路径一眼可扫。
+              </p>
+              <div class="ui-meta"><span>灵点</span><span>生产力工具 UI</span></div>
             </div>
             <a class="ui-card-link w-inline-block" href="index.html#ui-design"
-              ><span class="u-sr-only">将品牌调性延展到移动端界面语言</span></a
+              ><span class="u-sr-only">模块拼图式文档工作台</span></a
             >
           </article>
           <article class="ui-card" role="listitem">
-            <div class="ui-cover" aria-hidden="true">
-              <div class="ui-cover-inner"></div>
+            <div class="ui-cover">
+              <img
+                class="ui-cover-img"
+                src="https://pub-8c02bb0f8aa04c19b7b7ee44644801fd.r2.dev/images/768/1a778626-2ae7-49ba-8a6a-470d250a867f.jpg"
+                width="768"
+                height="480"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div class="ui-card-body">
-              <h3>通过可用性回访持续迭代产品细节</h3>
-              <p>基于真实反馈追踪卡点，按优先级更新布局、文案与交互细节。</p>
-              <div class="ui-meta"><span>灵点</span><span>可用性测试</span></div>
+              <h3>极简高密度 SaaS 控制台</h3>
+              <p>
+                参照 Reflect、Linear、Diagram 等案例的克制密度：细描边、中性色阶与键盘友好布局，在上帝视角数据中保留呼吸感与状态反馈。
+              </p>
+              <div class="ui-meta"><span>灵点</span><span>B 端控制台</span></div>
             </div>
             <a class="ui-card-link w-inline-block" href="index.html#ui-design"
-              ><span class="u-sr-only">通过可用性回访持续迭代产品细节</span></a
+              ><span class="u-sr-only">极简高密度 SaaS 控制台</span></a
             >
           </article>
         </div>
@@ -461,7 +1048,7 @@
             <div class="custom-footer-copy">© 2026 版权所有 · 灵点</div>
           </div>
           <div class="custom-footer-col custom-footer-col--nav">
-            <div class="custom-footer-col-title">作品导航</div>
+            <div class="custom-footer-col-title">发现历程</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="motion-design.html">动效设计</a></li>
@@ -537,6 +1124,181 @@
     src="https://cdn.prod.website-files.com/gsap/3.14.2/ScrollTrigger.min.js"
     type="text/javascript"
   ></script>
+  <script>
+    /* Affinity page-layout：三列 y 与滚动进度 scrub 绑定（ScrollTrigger） */
+    (function () {
+      function scrollSt(triggerEl) {
+        return {
+          trigger: triggerEl,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+        };
+      }
+      function initAffinityParallax() {
+        var root = document.querySelector("[data-affinity-parallax]");
+        if (!root) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+        var tracks = root.querySelectorAll(".affinity-made__track");
+        if (tracks.length < 2) return;
+        gsap.registerPlugin(ScrollTrigger);
+        var t0 = tracks[0];
+        var t1 = tracks[1];
+        var t2 = tracks[2];
+        var mm = gsap.matchMedia();
+        mm.add("(min-width: 768px)", function () {
+          gsap.fromTo(
+            t0,
+            { yPercent: 8 },
+            { yPercent: -58, ease: "none", scrollTrigger: scrollSt(root) }
+          );
+          gsap.fromTo(
+            t1,
+            { yPercent: -24 },
+            { yPercent: 46, ease: "none", scrollTrigger: scrollSt(root) }
+          );
+          if (t2) {
+            gsap.fromTo(
+              t2,
+              { yPercent: 4 },
+              { yPercent: -42, ease: "none", scrollTrigger: scrollSt(root) }
+            );
+          }
+        });
+        /* ≤767px：画墙改为横向滑动的单列卡片，不做纵向 scrub 视差 */
+        window.addEventListener(
+          "load",
+          function () {
+            ScrollTrigger.refresh();
+          },
+          { once: true }
+        );
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAffinityParallax);
+      } else {
+        initAffinityParallax();
+      }
+    })();
+  </script>
+  <script>
+    /* 第二条竖线：标题与正文 Range.getClientRects() 字形最右边界取 max（相对 .affinity-made） */
+    (function () {
+      var mq = window.matchMedia("(min-width: 992px)");
+      function textGlyphsMaxRight(el) {
+        if (!el) return 0;
+        try {
+          // 使用一个更简单的方法：直接使用元素的右边界
+          // 因为我们的元素已经有 width: fit-content 等样式
+          var rect = el.getBoundingClientRect();
+          return rect.right;
+        } catch (err) {
+          return el.getBoundingClientRect().right;
+        }
+      }
+      function syncCopyContentGuide() {
+        var root = document.querySelector(".affinity-made");
+        var copy = document.querySelector(".affinity-made__copy-col");
+        if (!root || !copy) return;
+        /* 加上 data-am-div-css-only 则第二条竖线完全用样式表里的 --am-div，脚本不再覆盖（避免「改了 CSS 不生效」） */
+        if (root.hasAttribute("data-am-div-css-only")) {
+          root.style.removeProperty("--am-div");
+          return;
+        }
+        if (!mq.matches) {
+          root.style.removeProperty("--am-div");
+          return;
+        }
+        
+        // 使用 textGlyphsMaxRight 计算实际文本右边缘
+        var quote = copy.querySelector(".affinity-made__quote");
+        var quoteP = quote ? quote.querySelector("p") : null;
+        var contacts = copy.querySelector(".newsroom-contacts");
+        var contactValues = contacts ? contacts.querySelectorAll(".newsroom-contact-value") : [];
+        
+        var glyphsRight = 0;
+        
+        // 检查 quote 文本的实际右边缘（使用 Range.getClientRects）
+        if (quoteP) {
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(quoteP);
+            var rects = range.getClientRects();
+            for (var i = 0; i < rects.length; i++) {
+              var r = rects[i];
+              if (r.width > 0 && r.height > 0) {
+                if (r.right > glyphsRight) {
+                  glyphsRight = r.right;
+                }
+              }
+            }
+          } catch (err) {
+            var qRect = quoteP.getBoundingClientRect();
+            if (qRect.right > glyphsRight) {
+              glyphsRight = qRect.right;
+            }
+          }
+        }
+        
+        // 检查 contacts 中的所有 contact-value
+        for (var i = 0; i < contactValues.length; i++) {
+          var rect = contactValues[i].getBoundingClientRect();
+          if (rect.right > glyphsRight) {
+            glyphsRight = rect.right;
+          }
+        }
+        
+        var x = glyphsRight - root.getBoundingClientRect().left;
+        root.style.setProperty("--am-div", Math.round(x * 1000) / 1000 + "px");
+      }
+      function rafSync() {
+        requestAnimationFrame(syncCopyContentGuide);
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function() {
+          setTimeout(rafSync, 100);
+          setTimeout(rafSync, 500);
+          setTimeout(rafSync, 1000);
+        });
+      } else {
+        setTimeout(rafSync, 100);
+        setTimeout(rafSync, 500);
+        setTimeout(rafSync, 1000);
+      }
+      window.addEventListener("resize", rafSync);
+      window.addEventListener("load", function() {
+        setTimeout(rafSync, 100);
+        setTimeout(rafSync, 500);
+        setTimeout(rafSync, 1000);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          setTimeout(rafSync, 100);
+          setTimeout(rafSync, 500);
+        });
+      }
+      var rootEl = document.querySelector(".affinity-made");
+      if (rootEl && typeof ResizeObserver !== "undefined") {
+        var ro = new ResizeObserver(rafSync);
+        ro.observe(rootEl);
+        var layoutEl = rootEl.querySelector(".affinity-made__layout");
+        if (layoutEl) ro.observe(layoutEl);
+        var copyEl = rootEl.querySelector(".affinity-made__copy-col");
+        if (copyEl) ro.observe(copyEl);
+        var titleEl = rootEl.querySelector(".affinity-made__title");
+        if (titleEl) ro.observe(titleEl);
+        var quoteEl = rootEl.querySelector(".affinity-made__quote");
+        if (quoteEl) ro.observe(quoteEl);
+        var contactsEl = rootEl.querySelector(".newsroom-contacts");
+        if (contactsEl) ro.observe(contactsEl);
+      }
+      if (mq.addEventListener) {
+        mq.addEventListener("change", rafSync);
+      }
+    })();
+  </script>
   <script
     crossorigin="anonymous"
     integrity="sha384-bjyNIOqAKScdeQ3THsDZLGagNN56B4X2Auu9YZIGu+tA/PlggMk4jbWruG/P6zYj"

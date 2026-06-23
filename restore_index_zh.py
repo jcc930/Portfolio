@@ -429,7 +429,7 @@ rep(
             </ul>
           </div>""",
     """          <div class="custom-footer-col custom-footer-col--nav">
-            <div class="custom-footer-col-title">作品导航</div>
+            <div class="custom-footer-col-title">发现历程</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="index.html#motion-design">动效设计</a></li>

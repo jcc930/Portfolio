@@ -245,7 +245,7 @@ replace_once(
     r"\1© 2026 版权所有 · 灵点\2",
     flags=re.S,
 )
-text = text.replace("为�??/div>", "作品导航</div>")
+text = text.replace("为�??/div>", "发现历程</div>")
 text = text.replace("Skill ?/a>", "Skill 市场</a>")
 text = text.replace("�?��??设", "动效设计")
 text = text.replace("UI 设", "UI 设计")

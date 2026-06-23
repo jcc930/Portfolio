@@ -392,7 +392,7 @@ def main() -> None:
     )
     s = s.replace(
         '<div class="custom-footer-col-title">????</div>',
-        '<div class="custom-footer-col-title">作品导航</div>',
+        '<div class="custom-footer-col-title">发现历程</div>',
         1,
     )
     s = s.replace(

@@ -95,7 +95,9 @@ HERO_DURALDAR = r"""    <header
           >
             <div class="home_hero_bump">
               <div id="design-direction" class="design-direction-module">
-                <h3 class="design-direction-module__title">2026 设计方向</h3>
+                <div class="home-heading-with-rule">
+                  <h3 class="design-direction-module__title">2026 设计方向</h3>
+                </div>
                 <p class="design-direction-module__desc">
                   聚焦可落地、可协作交付的设计系统、品牌视觉与动效语法，串联策略、交付与复盘，让口径统一、理解同样清晰。
                 </p>
@@ -209,7 +211,7 @@ FOOTER = """    <footer id="footer" class="footer_wrap u-theme-dark">
             <div class="custom-footer-copy">© 2026 灵点设计 · 保留所有权利</div>
           </div>
           <div>
-            <div class="custom-footer-col-title">作品导航</div>
+            <div class="custom-footer-col-title">发现历程</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 技能</a></li>
               <li><a href="motion-design.html">动效设计</a></li>

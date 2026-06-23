@@ -14,7 +14,6 @@
 
 .newsroom-title {
   margin: 0;
-  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }

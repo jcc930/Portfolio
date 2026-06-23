@@ -44,7 +44,7 @@ def main() -> None:
               <li><a href="#" target="_blank" rel="noreferrer">???</a></li>
               <li><a href="#" target="_blank" rel="noreferrer">??</a></li>
               <li><a href="#" target="_blank" rel="noreferrer">???</a></li>"""
-    new = """            <div class="custom-footer-col-title">作品导航</div>
+    new = """            <div class="custom-footer-col-title">发现历程</div>
             <ul class="custom-footer-list">
               <li><a href="skills.html">Skill 市场</a></li>
               <li><a href="motion-design.html">动效设计</a></li>

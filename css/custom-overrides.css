@@ -78,6 +78,14 @@ body :is(
   font-family: var(--site-font-family) !important;
 }
 
+/* UI 案例 affinity 标题为 h2，需高于上一段全站 !important；与同站古风 Songti 栈一致 */
+.affinity-made__title,
+.affinity-made__title * {
+  font-family: "SongtiGufengWeb", "Source Han Serif SC", "Noto Serif SC", "思源宋体", "Source Han Serif CN", serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+}
+
 /* 首页三段主文案使用思源宋体（古风感）；主标题字号较 display-xl 降一档更易读 */
 .home_hero_grid .u-display-xl,
 .home_hero_grid .u-display-xl :is(a, span, strong, em),
@@ -131,6 +139,18 @@ body :is(
   font-family: "SongtiGufengWeb", serif !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em !important;
+}
+
+.motion-hero__title.word-animation-processed {
+  font-size: 24px !important;
+}
+.motion-hero__title.word-animation-processed .animate-word,
+.motion-hero__title.word-animation-processed .animate-space {
+  font-size: inherit !important;
+}
+
+.motion-hero__lead {
+  font-size: 16px !important;
 }
 
 /* =========================================
@@ -231,7 +251,7 @@ body :is(
   overflow-wrap: anywhere;
 }
 
-/* 标题 + 右侧黑色装饰线（首页区块标题） */
+/* 首页区块标题行（预留与导航对齐的标题容器；右侧装饰线已不用时可省略 span） */
 .home-heading-with-rule {
   display: flex;
   align-items: center;
@@ -246,6 +266,15 @@ body :is(
   height: 2px;
   min-width: 1.5rem;
   background: #000;
+}
+
+/* 「三大能力板块」：与主导航链接同字号、同字重、同行高 */
+.g_heading.w-richtext.u-display-s.u-mb-6 .home-heading-with-rule h2 {
+  font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: var(--footer-link-size) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
 }
 
 .design-direction-module .home-heading-with-rule {
@@ -562,6 +591,11 @@ ul[aria-label="Featured articles and updates"] {
   font-weight: 400 !important;
 }
 
+/* 精选列表首条「UI 与中后台控制台」栏顶分隔线 */
+#cross-platform ul[aria-label="精选文章与动态"] > li:first-child .article-list-item {
+  border-top: 1px solid var(--featured-list-top-border);
+}
+
 /* =========================================
    模块 5：新闻编辑部（设计风向页正文）
 ========================================= */
@@ -591,14 +625,25 @@ ul[aria-label="Featured articles and updates"] {
 
 .newsroom-title {
   margin: 0;
-  font-size: clamp(2rem, 1.3rem + 2vw, 3rem);
-  font-weight: 700;
+  font-size: clamp(1.25rem, 1.173rem + 0.3265vw, 1.5rem) !important;
+  font-weight: 700 !important;
   letter-spacing: 0;
+  font-family: "SongtiGufengWeb", serif !important;
+}
+.newsroom-title.word-animation-processed {
+  font-family: "SongtiGufengWeb", serif !important;
+}
+.newsroom-title.word-animation-processed .animate-word,
+.newsroom-title.word-animation-processed .animate-space {
+  font-family: "SongtiGufengWeb", serif !important;
 }
 
 .newsroom-contacts {
   display: flex;
   flex-direction: column;
+  margin-right: 0;
+  padding-right: 0;
+  width: 100%;
 }
 
 .newsroom-contact {
@@ -610,6 +655,8 @@ ul[aria-label="Featured articles and updates"] {
   text-decoration: none;
   color: inherit;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .newsroom-contact:first-child {
@@ -732,20 +779,19 @@ a.newsroom-feature-link:focus-visible .newsroom-feature-title {
 }
 
 .newsroom-feature-title {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.1rem + 1vw, 2.1rem);
+  margin: 1.2rem 0;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .newsroom-feature-meta {
-  margin-top: 0.6rem;
-  font-size: 0.92rem;
-  color: rgba(0, 0, 0, 0.7);
+  font-size: 0.84rem;
+  color: rgba(0, 0, 0, 0.67);
 }
 
 .newsroom-feature-desc {
   margin: 0.55rem 0 0;
-  font-size: 1rem;
+  font-size: 14px;
   line-height: 1.62;
   color: rgba(0, 0, 0, 0.8);
   max-width: 62ch;
@@ -773,15 +819,15 @@ a.newsroom-feature-link:focus-visible .newsroom-feature-title {
 }
 
 .newsroom-feed-title {
-  margin: 0.45rem 0 0;
-  font-size: 1.92rem;
+  margin: 1.2rem 0;
+  font-size: 16px;
   line-height: 1.16;
   font-weight: 650;
 }
 
 .newsroom-feed-desc {
   margin: 0.42rem 0 0;
-  font-size: 1rem;
+  font-size: 14px;
   line-height: 1.53;
   color: rgba(0, 0, 0, 0.8);
 }
@@ -856,14 +902,14 @@ a.newsroom-feature-link:focus-visible .newsroom-feature-title {
   }
 
   .newsroom-feed-title {
-    font-size: 1.35rem;
+    font-size: 16px;
   }
 
   .newsroom-feature-title {
-    font-size: 1.6rem;
+    font-size: 16px;
   }
 
-  /* 页脚：顶栏 D.PORT → 双列「作品导航 | 社交媒体」→ 底栏 ©（左对齐，参考 Lovart 移动端） */
+  /* 页脚：顶栏 D.PORT → 双列「发现历程 | 社交媒体」→ 底栏 ©（左对齐，参考 Lovart 移动端） */
   .custom-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
