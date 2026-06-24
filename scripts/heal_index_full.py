@@ -51,7 +51,7 @@ GOOD_HEAD = """<head>
   />
   <link
     type="image/x-icon"
-    href="https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png"
+    href="./favicon.png"
     rel="shortcut icon"
   />
   <link

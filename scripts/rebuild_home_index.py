@@ -11,7 +11,6 @@ OUT = ROOT / "index.html"
 
 HEAD = """<!DOCTYPE html>
 <html
-  data-wf-domain="website.anthropic.com"
   data-wf-intellimize-customer-id="117895469"
   data-wf-page="67f55a9666b2ae2332f5f893"
   data-wf-site="67ce28cfec624e2b733f8a52"
@@ -56,7 +55,7 @@ HEAD = """<!DOCTYPE html>
   />
   <link
     type="image/x-icon"
-    href="https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/681d52619fec35886a7f1a70_favicon.png"
+    href="./favicon.png"
     rel="shortcut icon"
   />
   <link
